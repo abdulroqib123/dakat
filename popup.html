@@ -7,17 +7,46 @@
 </head>
 <body>
   <div class="container">
-    <h1>DakAt</h1>
-    <p>Click the switch below to change to dark mode.</p>
-    <label class="switch">
-      <input type="checkbox" id="toggle">
-      <span class="slider"></span>
-    </label>
-    <div id="themes" class="themes"></div>
+    <div class="header">
+      <div class="brand">
+        <span class="logoContainer">
+<img class="logo" src="assets/images/DakAt-logo.png" alt="Dakat Logo">
+        </span>
+        <h1>Dak<span>At</span></h1>
+      </div>
+      <label class="switch" title="Toggle dark mode for this site">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <p id="domain-label">Dark mode for this site</p>
+    <p id="error" class="error" hidden>Can't run on this page.</p>
+
+    <section>
+      <h2>Theme</h2>
+      <div id="themes" class="themes"></div>
+    </section>
+
+    <section>
+      <h2>Style</h2>
+      <div id="styles" class="styles"></div>
+    </section>
+
+    <section>
+      <h2>Primary color</h2>
+      <div class="primary-row">
+        <div id="presets" class="presets"></div>
+        <label class="custom-color" title="Pick a custom color">
+          <input type="color" id="primary-picker">
+        </label>
+        <button id="primary-reset" class="reset" title="Follow the theme's accent">Auto</button>
+      </div>
+      <button id="preview" class="preview" type="button">Primary button</button>
+    </section>
   </div>
 
   <footer>
-    <strong><span class="from">From</span> <a href="https://scybud.com" target="_blank" class="logo">Scy<span>bud</span></div></strong>
+    <span class="from">From</span> Scy<span>bud</span>
   </footer>
   <script src="themes.js"></script>
   <script src="popup.js"></script>

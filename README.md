@@ -7,6 +7,9 @@ Designed for simplicity, speed, and accessibility — DakAt automatically adjust
 
 ## ✨ Features
 - 🌓 **Universal Dark Mode** — Works across most websites automatically.  
+- 🪟 **Solid Modals** — Modals, dropdowns, drawers, and sticky bars are detected and given a real background, so content never shows through them.
+- 🎨 **Themes & Styles** — Pick a color theme (Classic, Midnight, Warm, Forest, Nord) and a shape style (Default, Playful, Minimal, Sharp, Glass, Neon) — pill buttons, square corners, frosted glass, and more.
+- 🔵 **Primary Color** — Choose the color for primary buttons, links, and focus rings, from presets or any custom color.
 - 💾 **Lightweight** — Minimal resource usage, optimized for performance.  
 - 🔒 **Privacy‑Respectful** — No tracking, no data collection.
 

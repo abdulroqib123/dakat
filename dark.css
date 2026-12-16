@@ -1,11 +1,13 @@
-/*  DakAt — Theme Variables */
+/*  DakAt — Theme Variables
+    Color themes, styles, and the primary color override these from
+    themes.js (settingsCss). Everything below reads the variables. */
 
 :root {
   /*  Backgrounds  */
   --bg-base:        #000000;
   --bg-surface:     #00000035;
   --bg-raised:      #0e0e0e;
-  --bg-elevated:    #111111;
+  --bg-elevated:    #161616;
   --bg-sidebar:     #1e1e1e;
   --bg-input:       #111111;
   --bg-btn:         #111111;
@@ -22,18 +24,32 @@
   --border-btn:     #3a3a3a;
   --border-btn-hover: #4d4d4d;
   --border-btn-active: #666666;
+  --border-width-btn: 1px;
 
   /*  Accent / Interactive  */
   --color-link:     #7fb4ff;
-  --color-focus:    #3b82f6;
+  --color-focus:    #0078ff;
+  --color-primary:  #0078ff;
+  --color-primary-hover:  #3395ff;
+  --color-primary-active: #0066d6;
+  --color-primary-text:   #ffffff;
 
-  /*  Misc  */
+  /*  Shape (styles override these)  */
   --radius-base:    8px;
   --radius-btn:     6px;
+  --radius-input:   6px;
+  --radius-surface: 12px;
+  --shadow-btn:     none;
+  --shadow-surface: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --surface-blur:   none;
+  --btn-hover-transform:  none;
+  --btn-active-transform: scale(0.97);
 }
 
-/* 
-   Generic containers
+/*
+   Generic containers.
+   Transparent so layout divs never block the page. Floating panels are
+   the exception — content.js tags them (.dakat-surface etc. below).
     */
 * {
   transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
@@ -41,7 +57,7 @@
   border-color: var(--border-default) !important;
 }
 
-/* 
+/*
    Base page
     */
 html, body {
@@ -49,56 +65,118 @@ html, body {
   color: var(--text-primary) !important;
 }
 
-h1, h2, h3, h4, h5, h6, p, span, div {
+h1, h2, h3, h4, h5, h6, p, span, div,
+li, td, th, label, small, strong, blockquote, figcaption,
+dt, dd, summary, header, footer, nav, section, article, main {
   color: var(--text-primary) !important;
 }
 
-div, div p, div span, div strong {
-  color: var(--text-primary) !important;
+/* Text inside buttons keeps the button's own color (e.g. dark text
+   on a yellow primary button). */
+button *, .btn * {
+  color: inherit !important;
+}
+
+::placeholder {
+  color: color-mix(in srgb, var(--text-primary) 45%, transparent) !important;
 }
 
 div a {
   color: var(--color-link) !important;
 }
 
-
 aside, .sidebar {
   background-color: var(--bg-sidebar) !important;
 }
 
-.sidebar {
-  background: var(--bg-sidebar) !important;
+/*
+   Floating surfaces — modals, dialogs, dropdowns, drawers, toasts.
+   Tagged by content.js, plus semantic/framework selectors as a safety
+   net for panels that appear before the observer sees them.
+    */
+.dakat-surface,
+dialog,
+[role="dialog"],
+[role="alertdialog"],
+[aria-modal="true"],
+[popover],
+.modal-content,
+.dropdown-menu,
+.popover,
+.toast,
+.MuiDialog-paper,
+.MuiPopover-paper,
+.MuiMenu-paper,
+.MuiDrawer-paper {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-surface) !important;
+  box-shadow: var(--shadow-surface) !important;
+  backdrop-filter: var(--surface-blur) !important;
 }
 
+/* The dimmed layer behind a modal. */
+.dakat-backdrop {
+  background-color: rgba(0, 0, 0, 0.66) !important;
+  backdrop-filter: blur(2px) !important;
+}
 
-/* 
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.66) !important;
+}
+
+/* Sticky/fixed header or footer bar scrolling over content. */
+.dakat-bar {
+  background-color: color-mix(in srgb, var(--bg-base) 88%, transparent) !important;
+  backdrop-filter: blur(12px) saturate(1.4) !important;
+}
+
+/*
    Links
     */
 a {
   color: var(--color-link) !important;
 }
 
+::selection {
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-text) !important;
+}
 
-/* 
+/*
    Inputs, textareas, selects
     */
 input, textarea, select {
   background-color: var(--bg-input) !important;
   color: var(--text-input) !important;
   border-color: var(--border-input) !important;
+  border-radius: var(--radius-input) !important;
+  backdrop-filter: var(--surface-blur) !important;
 }
 
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-focus) !important;
+  outline-offset: 1px !important;
+}
 
-/* 
+input[type="checkbox"], input[type="radio"], input[type="range"] {
+  accent-color: var(--color-primary) !important;
+}
+
+/*
    Forms
     */
 form {
   background-color: var(--bg-raised) !important;
+  border-radius: var(--radius-base) !important;
 }
 
-
-/* 
-   Buttons
+/*
+   Buttons.
+   Regular buttons stay neutral with a primary-tinted hover; primary
+   buttons (submit, .btn-primary, [class*="primary"]) get the full
+   primary color — painting every toolbar button would be chaos.
     */
 button,
 input[type="button"],
@@ -107,27 +185,27 @@ input[type="reset"],
 .btn {
   background-color: var(--bg-btn) !important;
   color: var(--text-input) !important;
-  border: 1px solid var(--border-btn) !important;
+  border: var(--border-width-btn) solid var(--border-btn) !important;
   border-radius: var(--radius-btn) !important;
+  box-shadow: var(--shadow-btn) !important;
   font-weight: 600 !important;
   cursor: pointer !important;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    transform 0.1s ease !important;
+    transform 0.15s ease !important;
 }
 
-/* Hover */
 button:hover,
 input[type="button"]:hover,
 input[type="submit"]:hover,
 input[type="reset"]:hover,
 .btn:hover {
-  background-color: var(--bg-btn-hover) !important;
-  border-color: var(--border-btn-hover) !important;
+  background-color: color-mix(in srgb, var(--color-primary) 18%, var(--bg-btn-hover)) !important;
+  border-color: var(--color-primary) !important;
+  transform: var(--btn-hover-transform) !important;
 }
 
-/* Active (pressed) */
 button:active,
 input[type="button"]:active,
 input[type="submit"]:active,
@@ -135,10 +213,9 @@ input[type="reset"]:active,
 .btn:active {
   background-color: var(--bg-btn-active) !important;
   border-color: var(--border-btn-active) !important;
-  transform: scale(0.97) !important;
+  transform: var(--btn-active-transform) !important;
 }
 
-/* Focus (keyboard navigation) */
 button:focus-visible,
 input[type="button"]:focus-visible,
 input[type="submit"]:focus-visible,
@@ -148,8 +225,39 @@ input[type="reset"]:focus-visible,
   outline-offset: 2px !important;
 }
 
+/* Primary buttons */
+button[type="submit"],
+input[type="submit"],
+.btn-primary,
+[class*="btn-primary" i],
+[class*="button-primary" i],
+[class*="primary-button" i] {
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-text) !important;
+  border-color: var(--color-primary) !important;
+}
 
-/* 
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+.btn-primary:hover,
+[class*="btn-primary" i]:hover,
+[class*="button-primary" i]:hover,
+[class*="primary-button" i]:hover {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+}
+
+button[type="submit"]:active,
+input[type="submit"]:active,
+.btn-primary:active,
+[class*="btn-primary" i]:active,
+[class*="button-primary" i]:active,
+[class*="primary-button" i]:active {
+  background-color: var(--color-primary-active) !important;
+  border-color: var(--color-primary-active) !important;
+}
+
+/*
    Media — keep untouched
     */
 img, video, picture, canvas, svg {
