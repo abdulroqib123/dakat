@@ -183,6 +183,7 @@ input[type="button"],
 input[type="submit"],
 input[type="reset"],
 .btn {
+  margin: 2px !important;
   background-color: var(--bg-btn) !important;
   color: var(--text-input) !important;
   border: var(--border-width-btn) solid var(--border-btn) !important;

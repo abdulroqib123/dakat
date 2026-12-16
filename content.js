@@ -1,28 +1,14 @@
-// DakAt content script.
-//
-// The modal problem: dark.css makes every background transparent so layout
-// divs don't block the page — but that also makes modal/dropdown divs
-// see-through, so page content shows through them.
-//
-// The fix is NOT to paint all divs. This script watches the page and tags
-// only the divs that are actually floating above the content:
-//
-//   .dakat-surface   modal, dialog, dropdown, drawer, toast, popover...
-//   .dakat-backdrop  the dimmed layer behind a modal
-//   .dakat-bar       sticky/fixed header or footer bar
-//
-// dark.css gives those three classes a solid background. Everything else
-// stays transparent, exactly as before.
+// Tags floating elements so dark.css can give them a solid background:
+// .dakat-surface / .dakat-backdrop / .dakat-bar / .dakat-bg / .dakat-cover-img
 (function () {
   if (window.__dakatLoaded) return;
   window.__dakatLoaded = true;
 
   const domain = location.hostname;
   const CANDIDATES =
-    'div, section, article, aside, nav, header, footer, dialog, ul, ' +
+    "div, section, article, aside, nav, header, footer, dialog, ul, li, img, thead, " +
     '[role="dialog"], [role="alertdialog"], [role="menu"], [popover]';
 
-  // Names frameworks give to floating panels.
   const SURFACE_RE =
     /(modal|dialog|popup|popover|dropdown|drawer|sheet|toast|tooltip|lightbox|menu|overlay[-_]?(content|panel|card|box))/i;
   const BACKDROP_RE =
@@ -42,12 +28,16 @@
   function parseColor(value) {
     const m = /rgba?\(([^)]+)\)/.exec(value || "");
     if (!m) return null;
-    const parts = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+    const parts = m[1]
+      .split(/[,\s/]+/)
+      .filter(Boolean)
+      .map(Number);
     if (parts.length < 3 || parts.some(Number.isNaN)) return null;
     return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
   }
 
-  const luminance = ({ r, g, b }) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  const luminance = ({ r, g, b }) =>
+    (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
   function tag(el, kind) {
     el.classList.toggle("dakat-surface", kind === "surface");
@@ -62,7 +52,6 @@
     );
   }
 
-  // The card inside a full-screen modal wrapper, if there is one.
   function prominentChild(el, vw, vh) {
     let best = null;
     let bestArea = 0;
@@ -78,18 +67,57 @@
     return best;
   }
 
+  // Cover <img> behind text: dim it. Normal photos untouched.
+  function classifyImg(el, rect, cs) {
+    const parent = el.parentElement;
+    let cover = false;
+    if (
+      parent &&
+      rect.width >= 240 &&
+      rect.height >= 90 &&
+      (cs.position === "absolute" || cs.position === "fixed")
+    ) {
+      const pr = parent.getBoundingClientRect();
+      cover =
+        rect.width >= pr.width * 0.6 &&
+        rect.height >= pr.height * 0.6 &&
+        (parent.textContent || "").trim().length > 0;
+    }
+    el.classList.toggle("dakat-cover-img", cover);
+  }
+
   function classify(el) {
     if (!el || el.nodeType !== 1) return;
     const tagName = el.tagName.toLowerCase();
-    if (["html", "body", "script", "style", "link", "svg", "img"].includes(tagName)) return;
+    if (["html", "body", "script", "style", "link", "svg"].includes(tagName))
+      return;
 
     const rect = el.getBoundingClientRect();
-    if (rect.width < 40 || rect.height < 24) return tag(el, null);
-
-    const cs = getComputedStyle(el);
-    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) {
+    if (rect.width < 40 || rect.height < 24) {
+      el.classList.remove("dakat-bg", "dakat-cover-img");
       return tag(el, null);
     }
+
+    const cs = getComputedStyle(el);
+    if (
+      cs.display === "none" ||
+      cs.visibility === "hidden" ||
+      Number(cs.opacity) === 0
+    ) {
+      el.classList.remove("dakat-bg", "dakat-cover-img");
+      return tag(el, null);
+    }
+
+    if (tagName === "img") return classifyImg(el, rect, cs);
+
+    // Background image/gradient behind text: dim it.
+    el.classList.toggle(
+      "dakat-bg",
+      cs.backgroundImage !== "none" &&
+        rect.width >= 200 &&
+        rect.height >= 60 &&
+        (el.textContent || "").trim().length > 0,
+    );
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -108,10 +136,12 @@
     const z = parseInt(cs.zIndex, 10) || 0;
     const coversViewport = rect.width >= vw * 0.92 && rect.height >= vh * 0.92;
 
-    // Full-screen fixed layer: a modal backdrop (maybe wrapping the card),
-    // never a surface itself — painting it solid would hide the page.
+    // Full-screen layer = backdrop, never a solid surface.
     if (floating && coversViewport) {
-      if (SKIP_RE.test(name) || el.querySelector(":scope > video, :scope > canvas")) {
+      if (
+        SKIP_RE.test(name) ||
+        el.querySelector(":scope > video, :scope > canvas")
+      ) {
         return tag(el, null);
       }
       const child = prominentChild(el, vw, vh);
@@ -123,45 +153,68 @@
       }
       if (BACKDROP_RE.test(name)) return tag(el, "backdrop");
       if (semantic) return tag(el, "surface");
-      return tag(el, null); // app shell, splash screen, etc. — leave it
+      return tag(el, null);
     }
 
-    // Sticky/fixed header or footer bar scrolling over content.
+    // Sticky scrolls over content: always needs a background.
     if (
-      (cs.position === "sticky" || cs.position === "fixed") &&
-      rect.width >= vw * 0.65 &&
-      rect.height >= 32 &&
-      rect.height <= 190 &&
-      (rect.top <= 2 || rect.bottom >= vh - 2)
+      (cs.position === "sticky" && rect.width >= 120 && rect.height >= 32) ||
+      (cs.position === "fixed" &&
+        rect.width >= vw * 0.65 &&
+        rect.height >= 32 &&
+        rect.height <= 190 &&
+        (rect.top <= 2 || rect.bottom >= vh - 2))
     ) {
       return tag(el, "bar");
     }
 
     let surface = semantic && rect.width >= 100 && rect.height >= 40;
 
-    if (!surface && floating && rect.width >= 120 && rect.height >= 40 &&
-        rect.width <= vw * 0.98 && rect.height <= vh * 0.98 && hasContent(el)) {
+    // Floating + content = surface. Absolute needs one extra signal;
+    // fixed floats over the whole page, so size is enough.
+    if (
+      !surface &&
+      floating &&
+      rect.width >= 120 &&
+      rect.height >= 40 &&
+      rect.width <= vw * 0.98 &&
+      rect.height <= vh * 0.98 &&
+      hasContent(el) &&
+      !SKIP_RE.test(name)
+    ) {
+      const big = rect.width >= 160 && rect.height >= 56;
+      const portal = el.parentElement === document.body;
+      const bordered =
+        parseFloat(cs.borderTopWidth) > 0 &&
+        parseFloat(cs.borderTopLeftRadius) > 0;
+      const shadowed = cs.boxShadow && !/(^|\s)none(\s|$)/.test(cs.boxShadow);
       surface =
         SURFACE_RE.test(name) ||
-        (z >= 100 && rect.width >= 160 && rect.height >= 60) ||
-        (z >= 10 && cs.boxShadow !== "none");
+        shadowed ||
+        z >= 10 ||
+        (big && cs.position === "fixed") ||
+        (big && portal) ||
+        (big && z >= 1) ||
+        (big && bordered);
     }
 
-    // Cards/panels that had their own light background before dark.css
-    // made everything transparent. Only visible on the scan that runs
-    // before the CSS is injected (toggling on, or another tab enabling),
-    // so remember the verdict — afterwards the background reads transparent.
+    // Card capture only works before dark.css lands, so keep the verdict.
     if (!surface) {
       if (el.dataset.dakatKeep === "1") {
         surface = true;
       } else {
         const bg = parseColor(cs.backgroundColor);
         if (
-          bg && bg.a > 0.85 && luminance(bg) > 0.55 &&
-          rect.width >= 180 && rect.width <= Math.min(960, vw * 0.95) &&
-          rect.height >= 56 && rect.height <= vh * 1.2 &&
+          bg &&
+          bg.a > 0.85 &&
+          luminance(bg) > 0.55 &&
+          rect.width >= 180 &&
+          rect.width <= Math.min(960, vw * 0.95) &&
+          rect.height >= 56 &&
+          rect.height <= 420 &&
           (parseFloat(cs.borderTopLeftRadius) > 0 || cs.boxShadow !== "none") &&
-          (CARD_RE.test(name) || floating) &&
+          CARD_RE.test(name) &&
+          el.querySelectorAll("a, li").length <= 8 &&
           !el.parentElement?.closest(".dakat-surface")
         ) {
           el.dataset.dakatKeep = "1";
@@ -185,7 +238,6 @@
     scanTimer = setTimeout(() => {
       const roots = [...pending];
       pending.clear();
-      // A flood of mutations is cheaper as one full scan.
       if (roots.length > 40) scan(document);
       else roots.forEach(scan);
     }, 120);
@@ -195,8 +247,9 @@
     if (observer) return;
     observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
-        if (m.type === "childList") m.addedNodes.forEach((n) => scheduleScan(n));
-        else scheduleScan(m.target); // class/style/hidden changed: may open a modal
+        if (m.type === "childList")
+          m.addedNodes.forEach((n) => scheduleScan(n));
+        else scheduleScan(m.target);
       }
     });
     const observe = () =>
@@ -204,11 +257,20 @@
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["class", "style", "hidden", "role", "aria-modal", "open"]
+        attributeFilter: [
+          "class",
+          "style",
+          "hidden",
+          "role",
+          "aria-modal",
+          "open",
+        ],
       });
     if (document.documentElement) observe();
     else document.addEventListener("DOMContentLoaded", observe, { once: true });
-    window.addEventListener("resize", () => scheduleScan(document), { passive: true });
+    window.addEventListener("resize", () => scheduleScan(document), {
+      passive: true,
+    });
   }
 
   function enable() {
@@ -216,7 +278,10 @@
     enabled = true;
     startWatching();
     if (document.body) scan(document);
-    else document.addEventListener("DOMContentLoaded", () => scan(document), { once: true });
+    else
+      document.addEventListener("DOMContentLoaded", () => scan(document), {
+        once: true,
+      });
   }
 
   function disable() {
@@ -227,27 +292,147 @@
     clearTimeout(scanTimer);
     pending.clear();
     document
-      .querySelectorAll(".dakat-surface, .dakat-backdrop, .dakat-bar")
+      .querySelectorAll(
+        ".dakat-surface, .dakat-backdrop, .dakat-bar, .dakat-bg, .dakat-cover-img",
+      )
       .forEach((el) => {
         tag(el, null);
+        el.classList.remove("dakat-bg", "dakat-cover-img");
         delete el.dataset.dakatKeep;
       });
+  }
+
+  // Site report: hostname + element info only, no page text.
+  const TAGS = [
+    "dakat-surface",
+    "dakat-backdrop",
+    "dakat-bar",
+    "dakat-bg",
+    "dakat-cover-img",
+  ];
+
+  function describe(el) {
+    const classes = [...el.classList]
+      .filter((c) => !c.startsWith("dakat-"))
+      .slice(0, 4)
+      .map((c) => "." + c.slice(0, 40))
+      .join("");
+    const id = el.id ? "#" + String(el.id).slice(0, 40) : "";
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    const bits = [
+      `${Math.round(r.width)}x${Math.round(r.height)}`,
+      `pos=${cs.position}`,
+    ];
+    if (cs.zIndex !== "auto") bits.push(`z=${cs.zIndex}`);
+    if (cs.backgroundImage !== "none") bits.push("bg-image=yes");
+    if (cs.boxShadow !== "none") bits.push("shadow=yes");
+    const bg = parseColor(cs.backgroundColor);
+    if (bg && bg.a > 0) bits.push(`bg=rgb(${bg.r},${bg.g},${bg.b})`);
+    return `${el.tagName.toLowerCase()}${id}${classes} ${bits.join(" ")}`;
+  }
+
+  function buildReport(meta = {}) {
+    const counts = Object.fromEntries(
+      TAGS.map((t) => [
+        t.replace("dakat-", ""),
+        document.querySelectorAll("." + t).length,
+      ]),
+    );
+
+    const taggedExamples = [];
+    for (const t of TAGS) {
+      [...document.querySelectorAll("." + t)]
+        .slice(0, 3)
+        .forEach((el) =>
+          taggedExamples.push(`- ${t.replace("dakat-", "")}: ${describe(el)}`),
+        );
+    }
+
+    const misses = [...document.querySelectorAll(CANDIDATES)]
+      .filter((el) => !TAGS.some((t) => el.classList.contains(t)))
+      .map((el) => ({
+        el,
+        r: el.getBoundingClientRect(),
+        cs: getComputedStyle(el),
+      }))
+      .filter(
+        ({ r, cs }) =>
+          r.width >= 180 &&
+          r.height >= 48 &&
+          cs.display !== "none" &&
+          cs.visibility !== "hidden" &&
+          (cs.backgroundImage !== "none" ||
+            cs.position === "fixed" ||
+            cs.position === "absolute" ||
+            cs.position === "sticky" ||
+            cs.boxShadow !== "none" ||
+            SURFACE_RE.test(nameOf(el)) ||
+            CARD_RE.test(nameOf(el))),
+      )
+      .sort((a, b) => b.r.width * b.r.height - a.r.width * a.r.height)
+      .slice(0, 10)
+      .map(({ el }) => `- ${describe(el)}`);
+
+    const frames = [...document.querySelectorAll("iframe")].map((f) => {
+      const r = f.getBoundingClientRect();
+      let host = "inline/srcdoc";
+      try {
+        if (f.src) host = new URL(f.src).hostname || host;
+      } catch {}
+      return `- iframe ${Math.round(r.width)}x${Math.round(r.height)} host=${host}`;
+    });
+
+    const shadowHosts = [...document.querySelectorAll("*")].filter(
+      (el) => el.shadowRoot,
+    );
+
+    const s = meta.settings || settings;
+    return [
+      "DakAt site report",
+      `Site: ${domain} (URL path/query omitted)`,
+      `DakAt: v${meta.version || "?"} · enabled on this site: ${enabled ? "yes" : "no"}`,
+      `Settings: theme=${s.theme} style=${s.style} primary=${s.primary || "auto"}`,
+      `Viewport: ${window.innerWidth}x${window.innerHeight}`,
+      `Tagged: ${Object.entries(counts)
+        .map(([k, v]) => `${k}=${v}`)
+        .join(" ")}`,
+      `Iframes: ${frames.length} (DakAt does not run inside iframes yet)`,
+      `Shadow DOM hosts: ${shadowHosts.length} (shadow content is not tagged yet)`,
+      "",
+      "Tagged examples:",
+      ...(taggedExamples.length ? taggedExamples : ["- none"]),
+      "",
+      "Largest untagged elements (possible misses):",
+      ...(misses.length ? misses : ["- none"]),
+      ...(frames.length ? ["", "Iframes:", ...frames.slice(0, 8)] : []),
+      ...(shadowHosts.length
+        ? [
+            "",
+            "Shadow hosts:",
+            ...shadowHosts.slice(0, 5).map((el) => `- ${describe(el)}`),
+          ]
+        : []),
+      "",
+      "No page text, URL path, or form values are included in this report.",
+    ].join("\n");
   }
 
   function send(action, extra = {}) {
     return new Promise((resolve) => {
       chrome.runtime.sendMessage({ action, ...extra }, (response) => {
-        void chrome.runtime.lastError; // restricted pages simply don't answer
+        void chrome.runtime.lastError;
         resolve(response);
       });
     });
   }
 
-  // Popup toggle: scan BEFORE the CSS lands so original card backgrounds
-  // are still readable, then let the popup inject/remove the stylesheet.
+  // Popup messages. Enable scans before CSS is injected.
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (msg.action === "dakat-ping") {
       sendResponse({ ok: true, enabled });
+    } else if (msg.action === "dakat-report") {
+      sendResponse({ ok: true, report: buildReport(msg) });
     } else if (msg.action === "dakat-set-enabled") {
       if (msg.enabled) enable();
       else disable();
@@ -255,15 +440,14 @@
     }
   });
 
-  // Keep every open tab in sync: toggling or restyling in one place
-  // applies everywhere, not just the tab the popup was opened on.
+  // Sync toggle/settings across tabs.
   chrome.storage.onChanged.addListener(async (changes, area) => {
     if (area !== "sync") return;
 
     if (changes[domain]) {
       const on = !!changes[domain].newValue;
       if (on && !enabled) {
-        enable(); // scan first, while backgrounds are still original
+        enable();
         await send("injectCSS");
       } else if (!on && enabled) {
         await send("removeCSS");
@@ -278,17 +462,20 @@
         [THEME_KEY]: changes[THEME_KEY]?.newValue ?? from.theme,
         [STYLE_KEY]: changes[STYLE_KEY]?.newValue ?? from.style,
         [PRIMARY_KEY]:
-          PRIMARY_KEY in changes ? changes[PRIMARY_KEY].newValue : from.primary
+          PRIMARY_KEY in changes ? changes[PRIMARY_KEY].newValue : from.primary,
       });
       if (enabled) await send("swapSettingsCss", { from, to: settings });
     }
   });
 
-  chrome.storage.sync.get([domain, THEME_KEY, STYLE_KEY, PRIMARY_KEY], (data) => {
-    settings = normalizeSettings(data);
-    if (data[domain]) {
-      enable();
-      send("injectCSS");
-    }
-  });
+  chrome.storage.sync.get(
+    [domain, THEME_KEY, STYLE_KEY, PRIMARY_KEY],
+    (data) => {
+      settings = normalizeSettings(data);
+      if (data[domain]) {
+        enable();
+        send("injectCSS");
+      }
+    },
+  );
 })();
