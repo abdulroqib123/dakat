@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c12">
+<title>Discover IT | Find Your Path</title>
+
+<style>
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --surface2: #121212;
+  --blue: #39a9f5;
+  --cyan: #66d9ef;
+  --text: #f3f6fa;
+  --muted: #9aaabd;
+  --border: #263648;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+
+button { font: inherit; }
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #080c12ed;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.nav {
+  max-width: 1050px;
+  margin: auto;
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.brand-icon {
+  width: 35px;
+  height: 35px;
+  background: #1264a1;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.nav-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress {
+  height: 3px;
+  background: #1b2938;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  transition: width .4s;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px 22px 100px;
+}
+
+.slide {
+  display: none;
+  animation: appear .4s ease;
+}
+
+.slide.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  letter-spacing: -3px;
+  line-height: 1.08;
+  margin: 17px 0;
+}
+
+h2 {
+  font-size: clamp(27px, 5vw, 40px);
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+h3 { margin: 0 0 8px; }
+
+p { color: var(--muted); }
+
+.hero {
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero p {
+  max-width: 440px;
+  font-size: 17px;
+}
+
+.illustration {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.artbox {
+  background: radial-gradient(circle at center, #173b58 0%, #101c2a 50%, #0c131d 100%);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.btn {
+  background: var(--blue);
+  color: #04111c;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 21px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #72c6ff;
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+
+.section-intro {
+  margin: 12px 0 30px;
+  max-width: 650px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.card svg {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 15px;
+}
+
+.card h3 { font-size: 16px; }
+
+.card p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.tag {
+  display: inline-block;
+  background: #123553;
+  color: #80caff;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.field-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.field-list {
+  display: grid;
+  gap: 7px;
+}
+
+.field-choice {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 11px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.field-choice.active {
+  background: #123553;
+  border-color: var(--blue);
+  color: white;
+}
+
+.field-detail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  min-height: 370px;
+}
+
+.field-detail svg {
+  width: 115px;
+  max-height: 120px;
+}
+
+.detail-label {
+  font-size: 11px;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  margin-top: 19px;
+}
+
+.detail-text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.info-box {
+  padding: 17px;
+  background: #102b40;
+  border: 1px solid #194c6d;
+  border-radius: 13px;
+  margin-top: 18px;
+  color: #d7edff;
+  font-size: 14px;
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 19px;
+  border-radius: 13px;
+}
+
+.number {
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #123b5a;
+  color: var(--cyan);
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.timeline-item p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.compare {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 550px;
+  font-size: 13px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--blue);
+  background: var(--surface);
+}
+
+td { color: var(--muted); }
+
+tr:last-child td { border-bottom: 0; }
+
+.quiz-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  max-width: 680px;
+}
+
+.quiz-progress {
+  height: 5px;
+  background: var(--surface2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+.quiz-progress div {
+  height: 100%;
+  background: var(--blue);
+  transition: .3s;
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.answer {
+  background: #151f2c;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--text);
+  text-align: left;
+  padding: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer:hover, .answer.selected {
+  border-color: var(--blue);
+  background: #123553;
+}
+
+.result {
+  display: none;
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #102b40;
+  border: 1px solid #24638c;
+}
+
+.result.show { display: block; }
+
+.resource {
+  display: block;
+  background: var(--surface);
+  padding: 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.resource:hover { border-color: var(--blue); }
+
+.resource small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.footer-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #080c12ed;
+  backdrop-filter: blur(15px);
+  border-top: 1px solid var(--border);
+  padding: 13px 22px;
+  z-index: 15;
+}
+
+.footer-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.footer-inner small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-inner button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media(max-width:700px) {
+  main { padding: 25px 16px 110px; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero .artbox { max-width: 420px; margin: auto; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .field-layout { grid-template-columns: 1fr; }
+  .field-list {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .field-choice { min-width: 150px; }
+  .field-detail { min-height: auto; }
+  h1 { letter-spacing: -2px; }
+}
+
+@media(max-width:400px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-icon">⌘</div>
+      <span>DISCOVER IT</span>
+    </div>
+    <div class="nav-label">CAREER EXPLORATION · GERMANY</div>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
+</header>
+
+<main>
+
+<!-- 01 INTRODUCTION -->
+<section class="slide active" id="slide-0">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Your journey starts here</div>
+      <h1>Discover your future in <span style="color:var(--blue)">IT.</span></h1>
+      <p>There is more to technology than writing code. Explore different career paths and find out what could be right for you.</p>
+      <div class="actions">
+        <button class="btn" onclick="go(1)">Explore the possibilities →</button>
+      </div>
+      <p style="font-size:12px">A beginner's guide to technology careers in Germany.</p>
+    </div>
+
+    <div class="artbox">
+      <svg class="illustration" viewBox="0 0 420 340" fill="none">
+        <circle cx="210" cy="170" r="130" fill="#153d5c" opacity=".5"/>
+        <circle cx="210" cy="170" r="90" stroke="#347ba7" stroke-dasharray="5 8"/>
+        <rect x="122" y="106" width="176" height="128" rx="13" fill="#172b3c" stroke="#51b8ef" stroke-width="2"/>
+        <rect x="135" y="119" width="150" height="99" rx="5" fill="#091522"/>
+        <path d="M155 146l18 13-18 13M184 172h40" stroke="#56c4f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M190 234v18m-35 0h110" stroke="#55a9da" stroke-width="5" stroke-linecap="round"/>
+        <rect x="177" y="267" width="66" height="30" rx="8" fill="#24638c"/>
+        <circle cx="95" cy="95" r="27" fill="#1e5c83"/>
+        <path d="M85 95h20m-10-10v20" stroke="#a9e5ff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="324" cy="106" r="24" fill="#194b70"/>
+        <path d="M313 106l8 8 15-17" stroke="#9ce6ff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="322" cy="259" r="27" fill="#17476a"/>
+        <path d="M310 259h24m-12-12v24" stroke="#9ce6ff" stroke-width="3"/>
+        <circle cx="91" cy="250" r="22" fill="#18466a"/>
+        <path d="M80 246l11-8 11 8v12H80z" stroke="#a9e5ff" stroke-width="2"/>
+        <circle cx="210" cy="66" r="5" fill="#66d9ef"/>
+        <circle cx="52" cy="173" r="4" fill="#66d9ef"/>
+        <circle cx="370" cy="180" r="5" fill="#66d9ef"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>One important thing:</strong> You don't need to know which career you want before exploring the IT industry. This guide will help you discover your interests.
+  </div>
+</section>
+
+<!-- 02 OVERVIEW -->
+<section class="slide" id="slide-1">
+  <div class="eyebrow">Chapter 01 · The big picture</div>
+  <h2>What can you actually do in IT?</h2>
+  <p class="section-intro">Technology professionals solve different problems. Here are some of the directions you can explore.</p>
+
+  <div class="grid" id="overview"></div>
+
+  <div class="info-box">
+    These fields often overlap. For example, AI involves programming and data, while robotics combines software, electronics and engineering.
+  </div>
+</section>
+
+<!-- 03 CAREER EXPLORER -->
+<section class="slide" id="slide-2">
+  <div class="eyebrow">Chapter 02 · Explore the careers</div>
+  <h2>Take a closer look.</h2>
+  <p class="section-intro">Choose an area to discover what people actually do, the skills they use and how you can try it yourself.</p>
+
+  <div class="field-layout">
+    <div class="field-list" id="field-list"></div>
+    <div class="field-detail" id="field-detail"></div>
+  </div>
+</section>
+
+<!-- 04 WORKING DAY -->
+<section class="slide" id="slide-3">
+  <div class="eyebrow">Chapter 03 · Real-world example</div>
+  <h2>One project. Many professionals.</h2>
+  <p class="section-intro">Imagine a company wants to create an online shopping application. Who makes it happen?</p>
+
+  <div class="artbox" style="max-width:500px;margin:20px auto">
+    <svg viewBox="0 0 400 205" width="100%">
+      <rect x="80" y="15" width="240" height="170" rx="14" fill="#142b40" stroke="#39a9f5"/>
+      <rect x="95" y="30" width="210" height="135" rx="6" fill="#081521"/>
+      <rect x="110" y="43" width="180" height="15" rx="4" fill="#174e77"/>
+      <rect x="110" y="69" width="75" height="78" rx="5" fill="#1c4563"/>
+      <rect x="195" y="69" width="95" height="8" rx="3" fill="#56b9ec"/>
+      <rect x="195" y="85" width="80" height="6" rx="3" fill="#43647b"/>
+      <rect x="195" y="100" width="85" height="6" rx="3" fill="#43647b"/>
+      <rect x="195" y="121" width="65" height="18" rx="5" fill="#2388c6"/>
+      <path d="M150 185h100" stroke="#39a9f5" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item"><div class="number">01</div><div><strong>UI/UX Designer</strong><p>Designs the screens and makes the shopping experience easy to use.</p></div></div>
+    <div class="timeline-item"><div class="number">02</div><div><strong>Software Developer</strong><p>Builds the application and its features.</p></div></div>
+    <div class="timeline-item"><div class="number">03</div><div><strong>Data Analyst</strong><p>Studies customer behaviour and shopping trends.</p></div></div>
+    <div class="timeline-item"><div class="number">04</div><div><strong>Cybersecurity Specialist</strong><p>Helps protect accounts and customer information.</p></div></div>
+    <div class="timeline-item"><div class="number">05</div><div><strong>Cloud / DevOps Engineer</strong><p>Deploys the application and keeps it running.</p></div></div>
+  </div>
+</section>
+
+<!-- 05 COMPARISON -->
+<section class="slide" id="slide-4">
+  <div class="eyebrow">Chapter 04 · Compare your options</div>
+  <h2>What skills do you need?</h2>
+  <p class="section-intro">Different fields require different strengths. These are general tendencies, not strict requirements.</p>
+
+  <div class="compare">
+    <table>
+      <thead><tr><th>Career field</th><th>Coding</th><th>Maths</th><th>Creativity</th></tr></thead>
+      <tbody id="comparison"></tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <strong>You don't have to be a maths genius.</strong> Many IT careers require logical thinking more than advanced mathematics. Specialised fields such as AI, data science and robotics can require considerably more maths.
+  </div>
+</section>
+
+<!-- 06 EDUCATION -->
+<section class="slide" id="slide-5">
+  <div class="eyebrow">Chapter 05 · Germany</div>
+  <h2>How can you enter IT?</h2>
+  <p class="section-intro">There isn't just one route. Your choice depends on your preferred learning style and career goals.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="number">01</div>
+      <div><strong>Ausbildung</strong><p>Learn in a company and attend vocational school. Examples include Fachinformatiker/in für Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse and Digitale Vernetzung.</p><span class="tag">Dual vocational training · Usually 3 years</span></div>
+    </div>
+    <div class="timeline-item">
+      <div class="number">02</div>
+      <div><strong>University / Hochschule</strong><p>Study subjects such as Informatik, Wirtschaftsinformatik, Medieninformatik, Data Science or IT Security.</p><span class="tag">Academic route</span></div>
+    </div>
+    <div class="timeline-item">
+      <div class="number">03</div>
+      <div><strong>Duales Studium</strong><p>Combine university education with practical experience in a company.</p><span class="tag">Study + work</span></div>
+    </div>
+    <div class="timeline-item">
+      <div class="number">04</div>
+      <div><strong>Self-learning</strong><p>Learn independently through courses, certifications, projects and practical experience. This can complement formal education.</p><span class="tag">Flexible learning</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:30px">Useful German resources</h3>
+  <a class="resource" href="https://web.arbeitsagentur.de/berufenet/" target="_blank" rel="noopener">BERUFENET <small>Official career descriptions and qualifications.</small></a>
+  <a class="resource" href="https://www.hochschulkompass.de/" target="_blank" rel="noopener">Hochschulkompass <small>Find university and degree programmes.</small></a>
+  <a class="resource" href="https://www.arbeitsagentur.de/jobsuche/" target="_blank" rel="noopener">Arbeitsagentur <small>Search for Ausbildung and job opportunities.</small></a>
+</section>
+
+<!-- 07 QUIZ -->
+<section class="slide" id="slide-6">
+  <div class="eyebrow">Chapter 06 · Your discovery quiz</div>
+  <h2>Which direction suits you?</h2>
+  <p class="section-intro">Answer these questions based on what you genuinely enjoy. There are no wrong answers.</p>
+
+  <div class="quiz-box">
+    <div id="quiz-count" class="eyebrow"></div>
+    <div class="quiz-progress"><div id="quiz-fill"></div></div>
+    <h3 id="question"></h3>
+    <div class="answers" id="answers"></div>
+    <div class="actions">
+      <button class="btn secondary" id="quiz-back" onclick="previousQuestion()">Back</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<!-- 08 NEXT STEPS -->
+<section class="slide" id="slide-7">
+  <div class="eyebrow">Chapter 07 · Take action</div>
+  <h2>Your first 30 days.</h2>
+  <p class="section-intro">You don't need to make a career decision immediately. Start by exploring and experimenting.</p>
+
+  <div class="timeline">
+    <div class="timeline-item"><div class="number">01</div><div><strong>Week 1 · Explore</strong><p>Research three fields that interest you. Watch introductory videos and learn what the professionals do.</p></div></div>
+    <div class="timeline-item"><div class="number">02</div><div><strong>Week 2 · Experiment</strong><p>Try a small beginner activity in two different fields.</p></div></div>
+    <div class="timeline-item"><div class="number">03</div><div><strong>Week 3 · Build</strong><p>Complete one small practical project and reflect on what you enjoyed.</p></div></div>
+    <div class="timeline-item"><div class="number">04</div><div><strong>Week 4 · Research</strong><p>Look for Ausbildung positions, university programmes or learning opportunities in Germany.</p></div></div>
+  </div>
+
+  <h3 style="margin-top:30px">Free learning resources</h3>
+  <a class="resource" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp <small>Programming and web development.</small></a>
+  <a class="resource" href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All <small>Networking and cybersecurity.</small></a>
+  <a class="resource" href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">Microsoft Learn <small>Cloud, software and IT fundamentals.</small></a>
+  <a class="resource" href="https://www.theodinproject.com/" target="_blank" rel="noopener">The Odin Project <small>Web development projects.</small></a>
+
+  <div class="info-box" style="margin-top:25px">
+    <h3>You don't have to know everything today.</h3>
+    Your goal is not to find the perfect career immediately. It is to discover what you enjoy, understand your options and take your first step.
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="go(0)">Explore again</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer-nav">
+  <div class="footer-inner">
+    <button class="btn secondary" id="prev" onclick="go(current-1)">← Back</button>
+    <small id="counter">01 / 08</small>
+    <button class="btn" id="next" onclick="go(current+1)">Continue →</button>
+  </div>
+</footer>
+
+<script>
+const fields = [
+{
+name:"Software Development",
+short:"Build digital products",
+icon:"code",
+desc:"Develop software that solves problems. This includes websites, mobile applications, desktop programmes and business systems.",
+day:"You might discuss requirements, write code, test features, fix errors and collaborate with other developers.",
+jobs:"Frontend Developer, Backend Developer, Full-stack Developer, Mobile Developer.",
+tools:"JavaScript, Python, Java, C#, HTML, CSS, Git and databases.",
+project:"Build a personal website or a simple task manager.",
+coding:"High", math:"Low–medium", creativity:"High"
+},
+{
+name:"Cybersecurity",
+short:"Protect digital systems",
+icon:"shield",
+desc:"Protect computers, networks and information from cyberattacks and security weaknesses.",
+day:"Investigate security alerts, review logs, test security controls and recommend improvements.",
+jobs:"Security Analyst, Penetration Tester, Security Engineer, Incident Responder.",
+tools:"Linux, networking, Python, security tools and SIEM platforms.",
+project:"Learn to recognise phishing attempts and create a computer security checklist.",
+coding:"Variable", math:"Low–medium", creativity:"Medium"
+},
+{
+name:"Data Science & Analytics",
+short:"Understand information",
+icon:"chart",
+desc:"Turn raw information into useful insights that help people and organisations make decisions.",
+day:"Collect information, clean datasets, write queries, analyse trends and create dashboards.",
+jobs:"Data Analyst, Data Scientist, BI Analyst, Analytics Engineer.",
+tools:"Excel, SQL, Python, Power BI and statistics.",
+project:"Analyse a public dataset and create a dashboard.",
+coding:"Medium–high", math:"Medium–high", creativity:"Medium"
+},
+{
+name:"Artificial Intelligence",
+short:"Create intelligent systems",
+icon:"brain",
+desc:"Develop systems that can recognise patterns, understand language, generate content and make predictions.",
+day:"Prepare data, experiment with machine-learning models and evaluate their performance.",
+jobs:"AI Engineer, Machine Learning Engineer, AI Researcher.",
+tools:"Python, machine-learning libraries, mathematics and statistics.",
+project:"Build a simple machine-learning classifier.",
+coding:"High", math:"High in specialist roles", creativity:"High"
+},
+{
+name:"Networking & Infrastructure",
+short:"Connect computers",
+icon:"network",
+desc:"Build and maintain the systems that allow computers, servers and devices to communicate.",
+day:"Configure networks, manage servers, investigate connection problems and maintain systems.",
+jobs:"Network Administrator, Network Engineer, System Administrator.",
+tools:"Linux, Windows Server, TCP/IP, DNS, routers and switches.",
+project:"Draw a home network diagram and learn about IP addresses.",
+coding:"Low–medium", math:"Low–medium", creativity:"Medium"
+},
+{
+name:"Cloud & DevOps",
+short:"Run modern applications",
+icon:"cloud",
+desc:"Deploy and maintain applications using cloud infrastructure and automation.",
+day:"Automate deployments, monitor services and investigate application availability problems.",
+jobs:"Cloud Engineer, DevOps Engineer, Site Reliability Engineer.",
+tools:"Linux, Git, Docker, cloud platforms and scripting.",
+project:"Deploy a small website and understand how hosting works.",
+coding:"Medium–high", math:"Low–medium", creativity:"Medium"
+},
+{
+name:"UI/UX Design",
+short:"Design better experiences",
+icon:"design",
+desc:"Design applications and websites that are easy, accessible and enjoyable to use.",
+day:"Research users, sketch layouts, create prototypes and test designs.",
+jobs:"UI Designer, UX Designer, Product Designer, UX Researcher.",
+tools:"Figma, wireframing, prototyping and user research.",
+project:"Redesign a confusing website screen.",
+coding:"Low–medium", math:"Low", creativity:"Very high"
+},
+{
+name:"Robotics & Embedded Systems",
+short:"Connect software to reality",
+desc:"Combine programming and electronics to develop robots, smart devices and automated machines.",
+day:"Program microcontrollers, test sensors, troubleshoot circuits and work with engineers.",
+jobs:"Robotics Engineer, Embedded Software Developer, Automation Engineer.",
+tools:"C, C++, Python, Arduino, electronics and sensors.",
+project:"Program an Arduino to read a sensor and control an LED.",
+coding:"Medium–high", math:"Medium–high", creativity:"High"
+},
+{
+name:"IT Support & Administration",
+short:"Help technology work",
+desc:"Help people solve technical problems and ensure computers and systems work reliably.",
+day:"Diagnose computer problems, install software, manage devices and help users.",
+jobs:"IT Support Specialist, Helpdesk Technician, System Administrator.",
+tools:"Windows, Linux, computer hardware, networking and ticketing systems.",
+project:"Create a guide to solving five common computer problems.",
+coding:"Low in many roles", math:"Low", creativity:"Medium"
+},
+{
+name:"Business IT & Digitalisation",
+short:"Connect IT and business",
+desc:"Help organisations understand their business problems and improve their processes through technology.",
+day:"Talk to employees, document processes, analyse requirements and coordinate digital projects.",
+jobs:"IT Consultant, Business Analyst, IT Project Coordinator.",
+tools:"Excel, process modelling, databases and project management.",
+project:"Map how a small business handles orders and suggest digital improvements.",
+coding:"Low–medium", math:"Low–medium", creativity:"Medium–high"
+}
+];
+
+// SVG illustrations drawn directly in code
+function illustration(type) {
+ const shapes = {
+ code:`<rect x="13" y="20" width="94" height="65" rx="8"/><path d="M29 40l12 10-12 10m24 0h20M48 85v10m-15 0h48"/>`,
+ shield:`<path d="M60 12l38 14v28c0 25-18 41-38 49-20-8-38-24-38-49V26z"/><path d="M42 57l12 12 25-27"/>`,
+ chart:`<path d="M20 95V20m0 75h85M32 79l20-23 18 12 29-43"/><circle cx="99" cy="25" r="5"/>`,
+ brain:`<path d="M60 20c-20-18-39 4-28 20-20 12-10 34 3 35-6 22 17 31 25 17 8 14 31 5 25-17 13-1 23-23 3-35 11-16-8-38-28-20zM60 20v72M35 42h16m25 0h12M35 72h16m25 0h12"/>`,
+ network:`<rect x="42" y="10" width="36" height="26" rx="5"/><rect x="10" y="76" width="36" height="26" rx="5"/><rect x="74" y="76" width="36" height="26" rx="5"/><path d="M60 36v20H28v20m32-20h32v20"/>`,
+ cloud:`<path d="M31 80h61c20 0 23-27 4-34-4-26-41-34-54-12-28-2-36 37-11 46zM60 53v39m-15-15l15 15 15-15"/>`,
+ design:`<rect x="12" y="15" width="96" height="75" rx="7"/><path d="M12 32h96M28 48h30m-30 12h48"/><circle cx="85" cy="66" r="12"/>`,
+};
+ return `<svg viewBox="0 0 120 115" fill="none" stroke="#65c7fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${shapes[type]||shapes.code}</svg>`;
+}
+
+function go(n) {
+ if(n<0 || n>7) return;
+ document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+ document.getElementById("slide-"+n).classList.add("active");
+ current=n;
+ document.getElementById("progress").style.width=((n+1)/8*100)+"%";
+ document.getElementById("counter").textContent=String(n+1).padStart(2,"0")+" / 08";
+ document.getElementById("prev").disabled=n===0;
+ document.getElementById("next").textContent=n===7?"Finished":"Continue →";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+let current=0;
+
+function renderOverview() {
+ document.getElementById("overview").innerHTML=fields.map((f,i)=>`
+ <div class="card">
+   ${illustration(f.icon)}
+   <span class="tag">${String(i+1).padStart(2,"0")}</span>
+   <h3>${f.name}</h3>
+   <p>${f.short}</p>
+ </div>`).join("");
+}
+
+let selectedField=0;
+function renderFields() {
+ document.getElementById("field-list").innerHTML=fields.map((f,i)=>`
+ <button class="field-choice ${i===selectedField?"active":""}" onclick="selectField(${i})">${String(i+1).padStart(2,"0")} · ${f.name}</button>
+ `).join("");
+
+ const f=fields[selectedField];
+ document.getElementById("field-detail").innerHTML=`
+ ${illustration(f.icon)}
+ <div class="eyebrow">Career field ${selectedField+1}</div>
+ <h2 style="font-size:25px">${f.name}</h2>
+ <p>${f.desc}</p>
+ <div class="detail-label">A typical working day</div>
+ <div class="detail-text">${f.day}</div>
+ <div class="detail-label">Possible careers</div>
+ <div class="detail-text">${f.jobs}</div>
+ <div class="detail-label">Tools and technologies</div>
+ <div class="detail-text">${f.tools}</div>
+ <div class="info-box"><strong>Try it yourself</strong><br>${f.project}</div>
+ `;
+}
+function selectField(i) {
+ selectedField=i;
+ renderFields();
+}
+
+function renderComparison() {
+ document.getElementById("comparison").innerHTML=fields.map(f=>`
+ <tr><td>${f.name}</td><td>${f.coding}</td><td>${f.math}</td><td>${f.creativity}</td></tr>
+ `).join("");
+}
+
+const questions=[
+ {
+ q:"What would you most enjoy doing?",
+ a:[
+ ["Creating applications, websites or digital products.","building"],
+ ["Investigating information and solving difficult problems.","analysing"],
+ ["Protecting computers and information.","protecting"],
+ ["Building machines and physical technology.","physical"],
+ ["Helping people solve technical problems.","helping"]
+ ]
+ },
+ {
+ q:"Which working style appeals to you?",
+ a:[
+ ["Creative work and designing new things.","creative"],
+ ["Logical thinking and structured problem-solving.","logical"],
+ ["Practical work with devices and equipment.","practical"],
+ ["Communication and working with people.","social"]
+ ]
+ },
+ {
+ q:"How do you feel about programming?",
+ a:[
+ ["I would love to learn how to code.","love"],
+ ["I'm open to it, but I want other activities too.","open"],
+ ["I would prefer little programming.","little"],
+ ["I'm not sure yet.","unsure"]
+ ]
+ },
+ {
+ q:"How do you feel about mathematics?",
+ a:[
+ ["I enjoy mathematics.","math-high"],
+ ["I can manage some mathematics.","math-medium"],
+ ["I prefer less mathematics.","math-low"]
+ ]
+ },
+ {
+ q:"How much would you like to work with people?",
+ a:[
+ ["A lot. I enjoy teamwork and communication.","people-high"],
+ ["A mixture of teamwork and independent work.","people-medium"],
+ ["Mostly independent work.","people-low"]
+ ]
+ }
+];
+
+let question=0;
+let responses=[];
+
+function renderQuiz() {
+ const q=questions[question];
+ document.getElementById("quiz-count").textContent=`QUESTION ${question+1} OF ${questions.length}`;
+ document.getElementById("quiz-fill").style.width=((question+1)/questions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("answers").innerHTML=q.a.map(([label,value])=>`
+ <button class="answer ${responses[question]===value?"selected":""}" onclick="choose('${value}')">${label}</button>
+ `).join("");
+ document.getElementById("quiz-back").style.visibility=question===0?"hidden":"visible";
+ document.getElementById("result").classList.remove("show");
+}
+function choose(value) {
+ responses[question]=value;
+ if(question<questions.length-1) {
+   question++;
+   renderQuiz();
+ } else {
+   showResults();
+ }
+}
+function previousQuestion() {
+ if(question>0) question--;
+ renderQuiz();
+}
+function showResults() {
+ const r=responses;
+ let scores={};
+ const add=(...names)=>names.forEach(n=>scores[n]=(scores[n]||0)+1);
+ if(r[0]==="building") add("Software Development","UI/UX Design","Robotics & Embedded Systems");
+ if(r[0]==="analysing") add("Data Science & Analytics","Cybersecurity","Artificial Intelligence");
+ if(r[0]==="protecting") add("Cybersecurity","Networking & Infrastructure","IT Support & Administration");
+ if(r[0]==="physical") add("Robotics & Embedded Systems","Networking & Infrastructure");
+ if(r[0]==="helping") add("IT Support & Administration","Business IT & Digitalisation","UI/UX Design");
+ if(r[1]==="creative") add("UI/UX Design","Software Development");
+ if(r[1]==="logical") add("Data Science & Analytics","Cybersecurity","Artificial Intelligence");
+ if(r[1]==="practical") add("Robotics & Embedded Systems","Networking & Infrastructure","IT Support & Administration");
+ if(r[1]==="social") add("Business IT & Digitalisation","IT Support & Administration","UI/UX Design");
+ if(r[2]==="love") add("Software Development","Artificial Intelligence","Robotics & Embedded Systems");
+ if(r[2]==="little") add("UI/UX Design","IT Support & Administration","Business IT & Digitalisation");
+ if(r[3]==="math-high") add("Data Science & Analytics","Artificial Intelligence","Robotics & Embedded Systems");
+ if(r[3]==="math-low") add("UI/UX Design","IT Support & Administration");
+ if(r[4]==="people-high") add("Business IT & Digitalisation","IT Support & Administration","UI/UX Design");
+
+ const result=Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ document.getElementById("question").textContent="Your exploration results";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("quiz-count").textContent="YOUR SUGGESTED CAREER FIELDS";
+ document.getElementById("quiz-fill").style.width="100%";
+ document.getElementById("quiz-back").style.visibility="hidden";
+ const box=document.getElementById("result");
+ box.classList.add("show");
+ box.innerHTML=`
+ <h3>Fields worth exploring first</h3>
+ ${result.map(([name,score],i)=>`<p><strong style="color:var(--cyan)">${i+1}. ${name}</strong></p>`).join("")}
+ <p>These are starting suggestions, not a scientific assessment. Explore the fields through practical projects before deciding.</p>
+ <button class="btn secondary" onclick="restartQuiz()">Try again</button>
+ `;
+}
+function restartQuiz() {
+ question=0;
+ responses=[];
+ renderQuiz();
+}
+
+renderOverview();
+renderFields();
+renderComparison();
+renderQuiz();
+go(0);
+</script>
+</body>
+</html>
