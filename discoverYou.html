@@ -1,1012 +1,324 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080c12">
-<title>Discover IT | Find Your Path</title>
-
+<meta name="theme-color" content="#05080d">
+<title>Explore IT — Find Your Direction</title>
 <style>
-:root {
-  --bg: #000000;
-  --surface: #111111;
-  --surface2: #121212;
-  --blue: #39a9f5;
-  --cyan: #66d9ef;
-  --text: #f3f6fa;
-  --muted: #9aaabd;
-  --border: #263648;
-  --radius: 18px;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  line-height: 1.65;
-}
-
-button { font: inherit; }
-
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 4px;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #080c12ed;
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(15px);
-}
-
-.nav {
-  max-width: 1050px;
-  margin: auto;
-  padding: 14px 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-weight: 750;
-  letter-spacing: -.5px;
-}
-
-.brand-icon {
-  width: 35px;
-  height: 35px;
-  background: #1264a1;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  color: white;
-}
-
-.nav-label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.progress {
-  height: 3px;
-  background: #1b2938;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: var(--blue);
-  transition: width .4s;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 35px 22px 100px;
-}
-
-.slide {
-  display: none;
-  animation: appear .4s ease;
-}
-
-.slide.active { display: block; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.eyebrow {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  letter-spacing: -3px;
-  line-height: 1.08;
-  margin: 17px 0;
-}
-
-h2 {
-  font-size: clamp(27px, 5vw, 40px);
-  letter-spacing: -1.5px;
-  line-height: 1.2;
-  margin: 10px 0;
-}
-
-h3 { margin: 0 0 8px; }
-
-p { color: var(--muted); }
-
-.hero {
-  min-height: 490px;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 30px;
-}
-
-.hero p {
-  max-width: 440px;
-  font-size: 17px;
-}
-
-.illustration {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.artbox {
-  background: radial-gradient(circle at center, #173b58 0%, #101c2a 50%, #0c131d 100%);
-  border: 1px solid var(--border);
-  border-radius: 25px;
-  padding: 15px;
-}
-
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-
-.btn {
-  background: var(--blue);
-  color: #04111c;
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 21px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.btn:hover {
-  background: #72c6ff;
-  transform: translateY(-2px);
-}
-
-.btn.secondary {
-  color: var(--text);
-  background: var(--surface2);
-  border: 1px solid var(--border);
-}
-
-.section-intro {
-  margin: 12px 0 30px;
-  max-width: 650px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  transition: .2s;
-}
-
-.card:hover {
-  border-color: var(--blue);
-  transform: translateY(-3px);
-}
-
-.card svg {
-  width: 65px;
-  height: 65px;
-  margin-bottom: 15px;
-}
-
-.card h3 { font-size: 16px; }
-
-.card p {
-  font-size: 13px;
-  margin: 5px 0;
-}
-
-.tag {
-  display: inline-block;
-  background: #123553;
-  color: #80caff;
-  border-radius: 20px;
-  padding: 4px 10px;
-  font-size: 11px;
-  margin-bottom: 9px;
-}
-
-.field-layout {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.field-list {
-  display: grid;
-  gap: 7px;
-}
-
-.field-choice {
-  border: 1px solid var(--border);
-  color: var(--muted);
-  background: var(--surface);
-  border-radius: 9px;
-  padding: 11px;
-  text-align: left;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.field-choice.active {
-  background: #123553;
-  border-color: var(--blue);
-  color: white;
-}
-
-.field-detail {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 25px;
-  min-height: 370px;
-}
-
-.field-detail svg {
-  width: 115px;
-  max-height: 120px;
-}
-
-.detail-label {
-  font-size: 11px;
-  color: var(--blue);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 800;
-  margin-top: 19px;
-}
-
-.detail-text {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.info-box {
-  padding: 17px;
-  background: #102b40;
-  border: 1px solid #194c6d;
-  border-radius: 13px;
-  margin-top: 18px;
-  color: #d7edff;
-  font-size: 14px;
-}
-
-.timeline {
-  display: grid;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.timeline-item {
-  display: flex;
-  gap: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 19px;
-  border-radius: 13px;
-}
-
-.number {
-  min-width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  background: #123b5a;
-  color: var(--cyan);
-  border-radius: 10px;
-  font-weight: bold;
-}
-
-.timeline-item p {
-  margin: 4px 0 0;
-  font-size: 13px;
-}
-
-.compare {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 550px;
-  font-size: 13px;
-}
-
-th, td {
-  text-align: left;
-  padding: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-th {
-  color: var(--blue);
-  background: var(--surface);
-}
-
-td { color: var(--muted); }
-
-tr:last-child td { border-bottom: 0; }
-
-.quiz-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 25px;
-  max-width: 680px;
-}
-
-.quiz-progress {
-  height: 5px;
-  background: var(--surface2);
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 18px 0;
-}
-
-.quiz-progress div {
-  height: 100%;
-  background: var(--blue);
-  transition: .3s;
-}
-
-.answers {
-  display: grid;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.answer {
-  background: #151f2c;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  color: var(--text);
-  text-align: left;
-  padding: 14px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.answer:hover, .answer.selected {
-  border-color: var(--blue);
-  background: #123553;
-}
-
-.result {
-  display: none;
-  margin-top: 22px;
-  padding: 22px;
-  border-radius: 14px;
-  background: #102b40;
-  border: 1px solid #24638c;
-}
-
-.result.show { display: block; }
-
-.resource {
-  display: block;
-  background: var(--surface);
-  padding: 15px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  color: var(--text);
-  text-decoration: none;
-  margin-bottom: 10px;
-}
-
-.resource:hover { border-color: var(--blue); }
-
-.resource small {
-  display: block;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.footer-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #080c12ed;
-  backdrop-filter: blur(15px);
-  border-top: 1px solid var(--border);
-  padding: 13px 22px;
-  z-index: 15;
-}
-
-.footer-inner {
-  max-width: 900px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.footer-inner small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.footer-inner button:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-  transform: none;
-}
-
-@media(max-width:700px) {
-  main { padding: 25px 16px 110px; }
-  .hero { grid-template-columns: 1fr; min-height: auto; }
-  .hero .artbox { max-width: 420px; margin: auto; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .field-layout { grid-template-columns: 1fr; }
-  .field-list {
-    display: flex;
-    overflow-x: auto;
-    padding-bottom: 8px;
-  }
-  .field-choice { min-width: 150px; }
-  .field-detail { min-height: auto; }
-  h1 { letter-spacing: -2px; }
-}
-
-@media(max-width:400px) {
-  .grid { grid-template-columns: 1fr; }
-}
+:root{--bg:#05080d;--panel:#0d1420;--panel2:#111c2b;--line:#223247;--text:#f2f6fc;--muted:#a8b7c9;--blue:#36a9ff;--cyan:#62e0dc;--good:#8de2b1;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 5%,#10233a 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:22px 24px 110px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#1764b8);display:grid;place-items:center;color:#00101e;font-weight:900}.lang{background:#0d1724;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.progress-wrap{height:5px;background:#1a293a;border-radius:20px;overflow:hidden;margin-bottom:28px}.progress{height:100%;width:12.5%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}
+.slide{display:none;animation:enter .35s ease}.slide.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;margin-bottom:12px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;min-height:440px}.hero h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:0 0 20px}.hero p,.intro{color:var(--muted);font-size:1.08rem;max-width:650px}.art{background:linear-gradient(145deg,#102238,#09121e);border:1px solid var(--line);border-radius:28px;padding:20px;min-height:310px;display:grid;place-items:center}.art svg{width:100%;max-width:430px;height:auto}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}h3{margin:0 0 8px;font-size:1.15rem}.section-head{margin:26px 0 24px}.section-head p{color:var(--muted);max-width:700px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:19px}.card p{margin:0;color:var(--muted);font-size:.94rem}.mini-art{height:112px;display:grid;place-items:center;margin-bottom:12px;background:#0a1522;border-radius:15px}.mini-art svg{height:95px;max-width:100%}.tag{display:inline-block;font-size:.75rem;color:#b8e4ff;background:#12314b;border:1px solid #1e527b;padding:4px 9px;border-radius:99px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature{display:flex;gap:14px;align-items:flex-start}.feature-icon{flex:0 0 42px;height:42px;border-radius:13px;background:#12314b;display:grid;place-items:center;color:var(--cyan);font-weight:900}.feature p{margin:0;color:var(--muted)}
+.field-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field-btn{width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:16px;border-radius:16px;display:flex;gap:13px;align-items:center;transition:.2s}.field-btn:hover,.field-btn.selected{border-color:var(--blue);background:#10243a}.field-btn .symbol{width:42px;height:42px;display:grid;place-items:center;background:#142b42;border-radius:12px;color:var(--cyan);font-weight:900}.field-btn small{display:block;color:var(--muted);margin-top:2px}.detail{margin-top:16px;min-height:170px}.detail ul{padding-left:20px;color:var(--muted);margin-bottom:0}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}.flow-step{background:#10243a;border:1px solid #285078;border-radius:16px;padding:15px 18px;text-align:center;min-width:145px}.arrow{color:var(--cyan);font-size:1.4rem}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px;background:var(--panel);font-size:.92rem}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{color:var(--cyan);font-weight:700;background:#101d2c}td{color:var(--muted)}tr:last-child td{border-bottom:0}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.path .card{position:relative}.path-number{font-size:2rem;color:var(--blue);font-weight:900;margin-bottom:6px}
+.quiz{max-width:760px}.question{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:18px;margin:14px 0}.answers{display:grid;gap:9px;margin-top:12px}.answer{background:#111d2b;color:var(--text);border:1px solid var(--line);padding:12px 14px;border-radius:12px;text-align:left}.answer:hover,.answer.chosen{border-color:var(--blue);background:#102944}.result{display:none;margin-top:18px;padding:20px;border:1px solid #28634e;background:#0c241e;border-radius:18px}.result.show{display:block}.result p{color:#c4dfd1}
+.actions{position:fixed;bottom:0;left:0;right:0;background:rgba(5,8,13,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:14px 24px;z-index:5}.action-inner{max-width:1072px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.navbtn{border:1px solid var(--line);background:#111d2b;color:var(--text);padding:11px 18px;border-radius:13px;font-weight:700}.navbtn.primary{background:var(--blue);border-color:var(--blue);color:#00101b}.navbtn:disabled{opacity:.35;cursor:not-allowed}.counter{color:var(--muted);font-size:.9rem}.dots{display:flex;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#34475d}.dot.on{background:var(--blue);width:20px;border-radius:8px}
+a{color:#78c7ff} .note{border-left:3px solid var(--cyan);padding:12px 16px;background:#0c1a28;color:var(--muted);border-radius:0 12px 12px 0;margin-top:18px}
+@media(max-width:760px){.shell{padding:16px 16px 100px}.hero{grid-template-columns:1fr;min-height:0}.art{min-height:230px}.grid{grid-template-columns:1fr 1fr}.two,.path{grid-template-columns:1fr}.field-list{grid-template-columns:1fr}.dots{display:none}.top{margin-bottom:18px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.action-inner{gap:7px}.navbtn{padding:10px 12px}.counter{font-size:.78rem}}
 </style>
 </head>
-
 <body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark">IT</div><span data-i="brand">EXPLORE IT</span></div>
+    <select class="lang" id="language" aria-label="Choose language">
+      <option value="en">English</option><option value="ru">Русский</option><option value="pt">Português</option><option value="de">Deutsch</option>
+    </select>
+  </header>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
 
-<header class="topbar">
-  <div class="nav">
-    <div class="brand">
-      <div class="brand-icon">⌘</div>
-      <span>DISCOVER IT</span>
-    </div>
-    <div class="nav-label">CAREER EXPLORATION · GERMANY</div>
-  </div>
-  <div class="progress"><div class="progress-fill" id="progress"></div></div>
-</header>
-
-<main>
-
-<!-- 01 INTRODUCTION -->
-<section class="slide active" id="slide-0">
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Your journey starts here</div>
-      <h1>Discover your future in <span style="color:var(--blue)">IT.</span></h1>
-      <p>There is more to technology than writing code. Explore different career paths and find out what could be right for you.</p>
-      <div class="actions">
-        <button class="btn" onclick="go(1)">Explore the possibilities →</button>
+  <main>
+    <section class="slide active" data-slide="0">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" data-i="eyebrow">A guide for curious minds</div>
+          <h1 data-i="heroTitle">Technology has more than one path.</h1>
+          <p data-i="heroText">Discover what people do in IT, see how the different areas connect, and find a direction that fits your interests.</p>
+          <button class="navbtn primary" onclick="go(1)" data-i="start">Explore the possibilities →</button>
+        </div>
+        <div class="art">
+          <svg viewBox="0 0 460 330" role="img" aria-label="Illustration of connected technology fields">
+            <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#36a9ff"/><stop offset="1" stop-color="#62e0dc"/></linearGradient></defs>
+            <circle cx="230" cy="158" r="77" fill="#102c46" stroke="#36a9ff" stroke-width="2"/>
+            <rect x="190" y="120" width="80" height="65" rx="12" fill="#0b1725" stroke="url(#g)" stroke-width="3"/>
+            <path d="M207 141l13 11-13 11m26 0h19" fill="none" stroke="#62e0dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <g stroke="#3b85b6" stroke-width="2" fill="none"><path d="M230 80V43H116v42M290 110l55-48h35M307 177h76v65M230 235v45H112v-36M153 168H65v-55"/></g>
+            <g fill="#132b42" stroke="#36a9ff" stroke-width="2"><rect x="82" y="57" width="68" height="50" rx="12"/><rect x="348" y="38" width="68" height="50" rx="12"/><rect x="355" y="218" width="68" height="50" rx="12"/><rect x="78" y="219" width="68" height="50" rx="12"/><rect x="31" y="89" width="68" height="50" rx="12"/></g>
+            <g fill="#62e0dc" font-size="12" font-weight="700" text-anchor="middle"><text x="116" y="87">CODE</text><text x="382" y="68">AI</text><text x="389" y="248">DATA</text><text x="112" y="249">DESIGN</text><text x="65" y="119">SECURITY</text></g>
+            <g fill="#36a9ff"><circle cx="230" cy="43" r="5"/><circle cx="345" cy="62" r="5"/><circle cx="383" cy="177" r="5"/><circle cx="230" cy="280" r="5"/><circle cx="65" cy="168" r="5"/></g>
+          </svg>
+        </div>
       </div>
-      <p style="font-size:12px">A beginner's guide to technology careers in Germany.</p>
-    </div>
+    </section>
 
-    <div class="artbox">
-      <svg class="illustration" viewBox="0 0 420 340" fill="none">
-        <circle cx="210" cy="170" r="130" fill="#153d5c" opacity=".5"/>
-        <circle cx="210" cy="170" r="90" stroke="#347ba7" stroke-dasharray="5 8"/>
-        <rect x="122" y="106" width="176" height="128" rx="13" fill="#172b3c" stroke="#51b8ef" stroke-width="2"/>
-        <rect x="135" y="119" width="150" height="99" rx="5" fill="#091522"/>
-        <path d="M155 146l18 13-18 13M184 172h40" stroke="#56c4f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M190 234v18m-35 0h110" stroke="#55a9da" stroke-width="5" stroke-linecap="round"/>
-        <rect x="177" y="267" width="66" height="30" rx="8" fill="#24638c"/>
-        <circle cx="95" cy="95" r="27" fill="#1e5c83"/>
-        <path d="M85 95h20m-10-10v20" stroke="#a9e5ff" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="324" cy="106" r="24" fill="#194b70"/>
-        <path d="M313 106l8 8 15-17" stroke="#9ce6ff" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="322" cy="259" r="27" fill="#17476a"/>
-        <path d="M310 259h24m-12-12v24" stroke="#9ce6ff" stroke-width="3"/>
-        <circle cx="91" cy="250" r="22" fill="#18466a"/>
-        <path d="M80 246l11-8 11 8v12H80z" stroke="#a9e5ff" stroke-width="2"/>
-        <circle cx="210" cy="66" r="5" fill="#66d9ef"/>
-        <circle cx="52" cy="173" r="4" fill="#66d9ef"/>
-        <circle cx="370" cy="180" r="5" fill="#66d9ef"/>
-      </svg>
-    </div>
-  </div>
+    <section class="slide" data-slide="1">
+      <div class="section-head"><div class="eyebrow" data-i="s1eyebrow">Start with the big picture</div><h2 data-i="s1title">What is IT?</h2><p data-i="s1text">Information technology is the use of computers and digital systems to solve problems, create services and help people work.</p></div>
+      <div class="grid">
+        <article class="card"><div class="mini-art"><svg viewBox="0 0 150 100"><rect x="35" y="15" width="80" height="55" rx="7" fill="#102d48" stroke="#36a9ff" stroke-width="3"/><path d="M48 32h20m-20 12h45m-45 12h32" stroke="#62e0dc" stroke-width="4" stroke-linecap="round"/><path d="M75 70v12m-22 0h44" stroke="#36a9ff" stroke-width="4" stroke-linecap="round"/></svg></div><h3 data-i="computerTitle">Computers</h3><p data-i="computerText">The devices and systems we use to process information.</p></article>
+        <article class="card"><div class="mini-art"><svg viewBox="0 0 150 100"><circle cx="75" cy="48" r="29" fill="#102d48" stroke="#36a9ff" stroke-width="3"/><path d="M58 48h34M75 31v34M30 48h15m60 0h15M75 8v11m0 58v11" stroke="#62e0dc" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="48" r="7" fill="#62e0dc"/></svg></div><h3 data-i="softwareTitle">Software</h3><p data-i="softwareText">Instructions that tell computers and devices what to do.</p></article>
+        <article class="card"><div class="mini-art"><svg viewBox="0 0 150 100"><circle cx="75" cy="50" r="10" fill="#62e0dc"/><g stroke="#36a9ff" stroke-width="3" fill="#102d48"><circle cx="34" cy="24" r="12"/><circle cx="116" cy="24" r="12"/><circle cx="34" cy="76" r="12"/><circle cx="116" cy="76" r="12"/></g><g stroke="#62e0dc" stroke-width="3"><path d="M44 30l23 14M106 30L83 44M44 70l23-14m39 14L83 56"/></g></svg></div><h3 data-i="peopleTitle">People</h3><p data-i="peopleText">IT teams understand needs and turn ideas into useful solutions.</p></article>
+      </div>
+      <div class="note" data-i="s1note">You do not need to know everything already. Every specialist starts by learning the basics.</div>
+    </section>
 
-  <div class="info-box">
-    <strong>One important thing:</strong> You don't need to know which career you want before exploring the IT industry. This guide will help you discover your interests.
-  </div>
-</section>
+    <section class="slide" data-slide="2">
+      <div class="section-head"><div class="eyebrow" data-i="s2eyebrow">Explore the landscape</div><h2 data-i="s2title">Different areas of IT</h2><p data-i="s2text">Select an area to see what the work can look like. Many real jobs combine several of these fields.</p></div>
+      <div class="field-list" id="fieldList"></div>
+      <div class="card detail" id="fieldDetail"><h3 data-i="chooseField">Choose an area above</h3><p data-i="chooseFieldText">A short introduction will appear here.</p></div>
+    </section>
 
-<!-- 02 OVERVIEW -->
-<section class="slide" id="slide-1">
-  <div class="eyebrow">Chapter 01 · The big picture</div>
-  <h2>What can you actually do in IT?</h2>
-  <p class="section-intro">Technology professionals solve different problems. Here are some of the directions you can explore.</p>
+    <section class="slide" data-slide="3">
+      <div class="section-head"><div class="eyebrow" data-i="s3eyebrow">See how it connects</div><h2 data-i="s3title">One product, many IT careers</h2><p data-i="s3text">Imagine a team creating an online shop. Each specialist contributes a different part.</p></div>
+      <div class="flow">
+        <div class="flow-step"><strong data-i="step1">Plan</strong><br><small data-i="step1sub">Understand the user</small></div><span class="arrow">→</span>
+        <div class="flow-step"><strong data-i="step2">Design</strong><br><small data-i="step2sub">Make it easy to use</small></div><span class="arrow">→</span>
+        <div class="flow-step"><strong data-i="step3">Build</strong><br><small data-i="step3sub">Write the software</small></div><span class="arrow">→</span>
+        <div class="flow-step"><strong data-i="step4">Protect</strong><br><small data-i="step4sub">Keep data safe</small></div>
+      </div>
+      <div class="two">
+        <div class="card feature"><div class="feature-icon">01</div><div><h3 data-i="shopDev">Developers</h3><p data-i="shopDevText">Build the shop, its product pages, basket and checkout.</p></div></div>
+        <div class="card feature"><div class="feature-icon">02</div><div><h3 data-i="shopDesign">UI/UX designers</h3><p data-i="shopDesignText">Plan the layout and make the experience clear and comfortable.</p></div></div>
+        <div class="card feature"><div class="feature-icon">03</div><div><h3 data-i="shopData">Data specialists</h3><p data-i="shopDataText">Study what customers search for and which products are popular.</p></div></div>
+        <div class="card feature"><div class="feature-icon">04</div><div><h3 data-i="shopSecurity">Security specialists</h3><p data-i="shopSecurityText">Help protect accounts, payments and personal information.</p></div></div>
+      </div>
+    </section>
 
-  <div class="grid" id="overview"></div>
+    <section class="slide" data-slide="4">
+      <div class="section-head"><div class="eyebrow" data-i="s4eyebrow">Compare the day-to-day work</div><h2 data-i="s4title">What might suit you?</h2><p data-i="s4text">These are broad tendencies, not strict rules. Every role and workplace is different.</p></div>
+      <div style="overflow-x:auto"><table><thead><tr><th data-i="tableField">Area</th><th data-i="tableCode">Coding</th><th data-i="tableMath">Maths</th><th data-i="tableCreative">Creativity</th><th data-i="tablePeople">Working with people</th></tr></thead><tbody id="comparison"></tbody></table></div>
+      <div class="note" data-i="s4note">You do not have to be excellent at maths or coding to begin exploring IT. What matters is curiosity and willingness to practise.</div>
+    </section>
 
-  <div class="info-box">
-    These fields often overlap. For example, AI involves programming and data, while robotics combines software, electronics and engineering.
-  </div>
-</section>
+    <section class="slide" data-slide="5">
+      <div class="section-head"><div class="eyebrow" data-i="s5eyebrow">Routes in Germany</div><h2 data-i="s5title">How can you enter IT?</h2><p data-i="s5text">There is more than one route. The best choice depends on the kind of learning and work you prefer.</p></div>
+      <div class="path">
+        <article class="card"><div class="path-number">01</div><span class="tag" data-i="routePractice">Practical</span><h3 data-i="ausTitle">Ausbildung</h3><p data-i="ausText">A paid vocational training programme combining work in a company with lessons at vocational school. Examples include Fachinformatiker/in für Anwendungsentwicklung and Systemintegration.</p></article>
+        <article class="card"><div class="path-number">02</div><span class="tag" data-i="routeAcademic">Academic</span><h3 data-i="uniTitle">University / Hochschule</h3><p data-i="uniText">Study a subject such as computer science, business informatics or media informatics. Programmes combine theory, projects and sometimes practical placements.</p></article>
+        <article class="card"><div class="path-number">03</div><span class="tag" data-i="routeMix">Combined</span><h3 data-i="dualTitle">Dual study</h3><p data-i="dualText">Combine university study with regular practical work at a partner company. Availability and admission requirements vary by programme.</p></article>
+      </div>
+      <div class="note" data-i="s5note">You can also learn independently and build projects. Self-learning is valuable, but check formal entry requirements for regulated training and degree programmes.</div>
+    </section>
 
-<!-- 03 CAREER EXPLORER -->
-<section class="slide" id="slide-2">
-  <div class="eyebrow">Chapter 02 · Explore the careers</div>
-  <h2>Take a closer look.</h2>
-  <p class="section-intro">Choose an area to discover what people actually do, the skills they use and how you can try it yourself.</p>
+    <section class="slide" data-slide="6">
+      <div class="section-head"><div class="eyebrow" data-i="s6eyebrow">A little self-discovery</div><h2 data-i="s6title">Which direction interests you?</h2><p data-i="s6text">Choose the answer that feels closest to you. There are no wrong answers.</p></div>
+      <div class="quiz" id="quiz"></div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
 
-  <div class="field-layout">
-    <div class="field-list" id="field-list"></div>
-    <div class="field-detail" id="field-detail"></div>
-  </div>
-</section>
+    <section class="slide" data-slide="7">
+      <div class="section-head"><div class="eyebrow" data-i="s7eyebrow">Turn curiosity into action</div><h2 data-i="s7title">Your first 30 days</h2><p data-i="s7text">You do not need expensive equipment or a perfect plan. Start small and notice what you enjoy.</p></div>
+      <div class="path">
+        <article class="card"><div class="path-number">Week 1</div><h3 data-i="week1">Explore</h3><p data-i="week1text">Watch beginner introductions to two or three IT areas. Write down what sounds interesting and what you want to understand better.</p></article>
+        <article class="card"><div class="path-number">Week 2</div><h3 data-i="week2">Try</h3><p data-i="week2text">Complete a small beginner exercise: a simple webpage, a Python script, a design sketch or a basic networking activity.</p></article>
+        <article class="card"><div class="path-number">Weeks 3–4</div><h3 data-i="week3">Build and reflect</h3><p data-i="week3text">Make one small project, show it to someone and ask for feedback. Notice which part you enjoyed most.</p></article>
+      </div>
+      <div class="two" style="margin-top:16px">
+        <div class="card"><h3 data-i="resourcesTitle">Beginner resources</h3><p><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a> · <a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a> · <a href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All</a></p></div>
+        <div class="card"><h3 data-i="rememberTitle">Remember</h3><p data-i="rememberText">Your first choice does not have to define your whole future. Skills from one IT area can help you move into another.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
 
-<!-- 04 WORKING DAY -->
-<section class="slide" id="slide-3">
-  <div class="eyebrow">Chapter 03 · Real-world example</div>
-  <h2>One project. Many professionals.</h2>
-  <p class="section-intro">Imagine a company wants to create an online shopping application. Who makes it happen?</p>
-
-  <div class="artbox" style="max-width:500px;margin:20px auto">
-    <svg viewBox="0 0 400 205" width="100%">
-      <rect x="80" y="15" width="240" height="170" rx="14" fill="#142b40" stroke="#39a9f5"/>
-      <rect x="95" y="30" width="210" height="135" rx="6" fill="#081521"/>
-      <rect x="110" y="43" width="180" height="15" rx="4" fill="#174e77"/>
-      <rect x="110" y="69" width="75" height="78" rx="5" fill="#1c4563"/>
-      <rect x="195" y="69" width="95" height="8" rx="3" fill="#56b9ec"/>
-      <rect x="195" y="85" width="80" height="6" rx="3" fill="#43647b"/>
-      <rect x="195" y="100" width="85" height="6" rx="3" fill="#43647b"/>
-      <rect x="195" y="121" width="65" height="18" rx="5" fill="#2388c6"/>
-      <path d="M150 185h100" stroke="#39a9f5" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <div class="timeline">
-    <div class="timeline-item"><div class="number">01</div><div><strong>UI/UX Designer</strong><p>Designs the screens and makes the shopping experience easy to use.</p></div></div>
-    <div class="timeline-item"><div class="number">02</div><div><strong>Software Developer</strong><p>Builds the application and its features.</p></div></div>
-    <div class="timeline-item"><div class="number">03</div><div><strong>Data Analyst</strong><p>Studies customer behaviour and shopping trends.</p></div></div>
-    <div class="timeline-item"><div class="number">04</div><div><strong>Cybersecurity Specialist</strong><p>Helps protect accounts and customer information.</p></div></div>
-    <div class="timeline-item"><div class="number">05</div><div><strong>Cloud / DevOps Engineer</strong><p>Deploys the application and keeps it running.</p></div></div>
-  </div>
-</section>
-
-<!-- 05 COMPARISON -->
-<section class="slide" id="slide-4">
-  <div class="eyebrow">Chapter 04 · Compare your options</div>
-  <h2>What skills do you need?</h2>
-  <p class="section-intro">Different fields require different strengths. These are general tendencies, not strict requirements.</p>
-
-  <div class="compare">
-    <table>
-      <thead><tr><th>Career field</th><th>Coding</th><th>Maths</th><th>Creativity</th></tr></thead>
-      <tbody id="comparison"></tbody>
-    </table>
-  </div>
-
-  <div class="info-box">
-    <strong>You don't have to be a maths genius.</strong> Many IT careers require logical thinking more than advanced mathematics. Specialised fields such as AI, data science and robotics can require considerably more maths.
-  </div>
-</section>
-
-<!-- 06 EDUCATION -->
-<section class="slide" id="slide-5">
-  <div class="eyebrow">Chapter 05 · Germany</div>
-  <h2>How can you enter IT?</h2>
-  <p class="section-intro">There isn't just one route. Your choice depends on your preferred learning style and career goals.</p>
-
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="number">01</div>
-      <div><strong>Ausbildung</strong><p>Learn in a company and attend vocational school. Examples include Fachinformatiker/in für Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse and Digitale Vernetzung.</p><span class="tag">Dual vocational training · Usually 3 years</span></div>
-    </div>
-    <div class="timeline-item">
-      <div class="number">02</div>
-      <div><strong>University / Hochschule</strong><p>Study subjects such as Informatik, Wirtschaftsinformatik, Medieninformatik, Data Science or IT Security.</p><span class="tag">Academic route</span></div>
-    </div>
-    <div class="timeline-item">
-      <div class="number">03</div>
-      <div><strong>Duales Studium</strong><p>Combine university education with practical experience in a company.</p><span class="tag">Study + work</span></div>
-    </div>
-    <div class="timeline-item">
-      <div class="number">04</div>
-      <div><strong>Self-learning</strong><p>Learn independently through courses, certifications, projects and practical experience. This can complement formal education.</p><span class="tag">Flexible learning</span></div>
-    </div>
-  </div>
-
-  <h3 style="margin-top:30px">Useful German resources</h3>
-  <a class="resource" href="https://web.arbeitsagentur.de/berufenet/" target="_blank" rel="noopener">BERUFENET <small>Official career descriptions and qualifications.</small></a>
-  <a class="resource" href="https://www.hochschulkompass.de/" target="_blank" rel="noopener">Hochschulkompass <small>Find university and degree programmes.</small></a>
-  <a class="resource" href="https://www.arbeitsagentur.de/jobsuche/" target="_blank" rel="noopener">Arbeitsagentur <small>Search for Ausbildung and job opportunities.</small></a>
-</section>
-
-<!-- 07 QUIZ -->
-<section class="slide" id="slide-6">
-  <div class="eyebrow">Chapter 06 · Your discovery quiz</div>
-  <h2>Which direction suits you?</h2>
-  <p class="section-intro">Answer these questions based on what you genuinely enjoy. There are no wrong answers.</p>
-
-  <div class="quiz-box">
-    <div id="quiz-count" class="eyebrow"></div>
-    <div class="quiz-progress"><div id="quiz-fill"></div></div>
-    <h3 id="question"></h3>
-    <div class="answers" id="answers"></div>
-    <div class="actions">
-      <button class="btn secondary" id="quiz-back" onclick="previousQuestion()">Back</button>
-    </div>
-    <div class="result" id="result"></div>
-  </div>
-</section>
-
-<!-- 08 NEXT STEPS -->
-<section class="slide" id="slide-7">
-  <div class="eyebrow">Chapter 07 · Take action</div>
-  <h2>Your first 30 days.</h2>
-  <p class="section-intro">You don't need to make a career decision immediately. Start by exploring and experimenting.</p>
-
-  <div class="timeline">
-    <div class="timeline-item"><div class="number">01</div><div><strong>Week 1 · Explore</strong><p>Research three fields that interest you. Watch introductory videos and learn what the professionals do.</p></div></div>
-    <div class="timeline-item"><div class="number">02</div><div><strong>Week 2 · Experiment</strong><p>Try a small beginner activity in two different fields.</p></div></div>
-    <div class="timeline-item"><div class="number">03</div><div><strong>Week 3 · Build</strong><p>Complete one small practical project and reflect on what you enjoyed.</p></div></div>
-    <div class="timeline-item"><div class="number">04</div><div><strong>Week 4 · Research</strong><p>Look for Ausbildung positions, university programmes or learning opportunities in Germany.</p></div></div>
-  </div>
-
-  <h3 style="margin-top:30px">Free learning resources</h3>
-  <a class="resource" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp <small>Programming and web development.</small></a>
-  <a class="resource" href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All <small>Networking and cybersecurity.</small></a>
-  <a class="resource" href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">Microsoft Learn <small>Cloud, software and IT fundamentals.</small></a>
-  <a class="resource" href="https://www.theodinproject.com/" target="_blank" rel="noopener">The Odin Project <small>Web development projects.</small></a>
-
-  <div class="info-box" style="margin-top:25px">
-    <h3>You don't have to know everything today.</h3>
-    Your goal is not to find the perfect career immediately. It is to discover what you enjoy, understand your options and take your first step.
-  </div>
-
-  <div class="actions">
-    <button class="btn" onclick="go(0)">Explore again</button>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer-nav">
-  <div class="footer-inner">
-    <button class="btn secondary" id="prev" onclick="go(current-1)">← Back</button>
-    <small id="counter">01 / 08</small>
-    <button class="btn" id="next" onclick="go(current+1)">Continue →</button>
-  </div>
-</footer>
+<footer class="actions"><div class="action-inner">
+  <button class="navbtn" id="back" onclick="go(current-1)" data-i="back">← Back</button>
+  <div class="dots" id="dots"></div><span class="counter" id="counter">1 / 8</span>
+  <button class="navbtn primary" id="next" onclick="go(current+1)" data-i="next">Continue →</button>
+</div></footer>
 
 <script>
-const fields = [
-{
-name:"Software Development",
-short:"Build digital products",
-icon:"code",
-desc:"Develop software that solves problems. This includes websites, mobile applications, desktop programmes and business systems.",
-day:"You might discuss requirements, write code, test features, fix errors and collaborate with other developers.",
-jobs:"Frontend Developer, Backend Developer, Full-stack Developer, Mobile Developer.",
-tools:"JavaScript, Python, Java, C#, HTML, CSS, Git and databases.",
-project:"Build a personal website or a simple task manager.",
-coding:"High", math:"Low–medium", creativity:"High"
+const translations = {
+en:{
+brand:"EXPLORE IT",eyebrow:"A guide for curious minds",heroTitle:"Technology has more than one path.",heroText:"Discover what people do in IT, see how the different areas connect, and find a direction that fits your interests.",start:"Explore the possibilities →",
+s1eyebrow:"Start with the big picture",s1title:"What is IT?",s1text:"Information technology is the use of computers and digital systems to solve problems, create services and help people work.",computerTitle:"Computers",computerText:"The devices and systems we use to process information.",softwareTitle:"Software",softwareText:"Instructions that tell computers and devices what to do.",peopleTitle:"People",peopleText:"IT teams understand needs and turn ideas into useful solutions.",s1note:"You do not need to know everything already. Every specialist starts by learning the basics.",
+s2eyebrow:"Explore the landscape",s2title:"Different areas of IT",s2text:"Select an area to see what the work can look like. Many real jobs combine several of these fields.",chooseField:"Choose an area above",chooseFieldText:"A short introduction will appear here.",
+s3eyebrow:"See how it connects",s3title:"One product, many IT careers",s3text:"Imagine a team creating an online shop. Each specialist contributes a different part.",step1:"Plan",step1sub:"Understand the user",step2:"Design",step2sub:"Make it easy to use",step3:"Build",step3sub:"Write the software",step4:"Protect",step4sub:"Keep data safe",shopDev:"Developers",shopDevText:"Build the shop, its product pages, basket and checkout.",shopDesign:"UI/UX designers",shopDesignText:"Plan the layout and make the experience clear and comfortable.",shopData:"Data specialists",shopDataText:"Study what customers search for and which products are popular.",shopSecurity:"Security specialists",shopSecurityText:"Help protect accounts, payments and personal information.",
+s4eyebrow:"Compare the day-to-day work",s4title:"What might suit you?",s4text:"These are broad tendencies, not strict rules. Every role and workplace is different.",tableField:"Area",tableCode:"Coding",tableMath:"Maths",tableCreative:"Creativity",tablePeople:"Working with people",s4note:"You do not have to be excellent at maths or coding to begin exploring IT. What matters is curiosity and willingness to practise.",
+s5eyebrow:"Routes in Germany",s5title:"How can you enter IT?",s5text:"There is more than one route. The best choice depends on the kind of learning and work you prefer.",routePractice:"Practical",routeAcademic:"Academic",routeMix:"Combined",ausTitle:"Vocational training (Ausbildung)",ausText:"A paid vocational training programme combining work in a company with lessons at vocational school. Examples include application development and system integration.",uniTitle:"University / University of Applied Sciences",uniText:"Study a subject such as computer science, business informatics or media informatics. Programmes combine theory, projects and sometimes practical placements.",dualTitle:"Dual study",dualText:"Combine university study with regular practical work at a partner company. Availability and admission requirements vary by programme.",s5note:"You can also learn independently and build projects. Self-learning is valuable, but check formal entry requirements for training and degree programmes.",
+s6eyebrow:"A little self-discovery",s6title:"Which direction interests you?",s6text:"Choose the answer that feels closest to you. There are no wrong answers.",
+s7eyebrow:"Turn curiosity into action",s7title:"Your first 30 days",s7text:"You do not need expensive equipment or a perfect plan. Start small and notice what you enjoy.",week1:"Explore",week1text:"Watch beginner introductions to two or three IT areas. Write down what sounds interesting and what you want to understand better.",week2:"Try",week2text:"Complete a small beginner exercise: a simple webpage, a Python script, a design sketch or a basic networking activity.",week3:"Build and reflect",week3text:"Make one small project, show it to someone and ask for feedback. Notice which part you enjoyed most.",resourcesTitle:"Beginner resources",rememberTitle:"Remember",rememberText:"Your first choice does not have to define your whole future. Skills from one IT area can help you move into another.",back:"← Back",next:"Continue →",finish:"Finish",restart:"Try the quiz again",
+fields:[
+["Software development","Create websites, apps and programs that solve problems.","Typical work: plan features, write code, test it and fix bugs.","Beginner idea: build a personal webpage or a simple quiz.","Coding"],
+["Cybersecurity","Help protect systems, networks and information from digital threats.","Typical work: check risks, monitor systems and improve security practices.","Beginner idea: learn password safety and basic networking concepts.","Security"],
+["Data analysis","Turn information into useful findings that help people make decisions.","Typical work: clean data, look for patterns and create charts or reports.","Beginner idea: analyse a small public dataset in a spreadsheet.","Data"],
+["Artificial intelligence","Build or use systems that find patterns, make predictions or work with language and images.","Typical work: prepare data, test models and evaluate their results.","Beginner idea: experiment with a beginner-friendly machine-learning demo.","AI"],
+["Networks and infrastructure","Connect computers, servers and devices so that systems can communicate.","Typical work: configure networks, solve connection problems and maintain equipment.","Beginner idea: map the devices connected to a home network.","Networks"],
+["Cloud and DevOps","Help software run reliably online and make it easier to release updates.","Typical work: manage cloud services, automate tasks and monitor applications.","Beginner idea: learn what a server does and deploy a simple webpage.","Cloud"],
+["UI/UX design","Make digital products easier to understand, navigate and enjoy.","Typical work: sketch screens, create prototypes and test them with users.","Beginner idea: redesign the layout of an app you use.","Design"],
+["Robotics and embedded systems","Combine software with electronics and physical devices to make machines sense and act.","Typical work: program microcontrollers, connect sensors and test robot behaviour.","Beginner idea: simulate a traffic light or build a simple sensor project.","Robotics"],
+["IT support","Help people solve technical problems and keep their devices working.","Typical work: answer questions, diagnose issues and set up computers.","Beginner idea: practise explaining how to solve a common computer problem.","Support"],
+["Business IT","Connect technology with the needs and processes of an organisation.","Typical work: understand workflows, configure software and help teams use systems.","Beginner idea: draw how an online order moves through a small business.","Business"]
+],
+comparison:[
+["Software development","High","Medium","High","Medium"],["Cybersecurity","High","Medium–High","Medium","Medium"],["Data analysis","Medium","High","Medium","Medium"],["AI","High","High","High","Medium"],["Networks","Medium","Medium","Low–Medium","Medium"],["Cloud / DevOps","High","Medium","Medium","Medium"],["UI/UX design","Low–Medium","Low","Very high","High"],["Robotics","High","High","High","High"],["IT support","Low–Medium","Low–Medium","Medium","Very high"],["Business IT","Low–Medium","Medium","High","High"]
+],
+questions:[
+["What would you most enjoy creating or doing?",["A website, app or useful program","A system that is safe and reliable","Finding patterns in information","A machine or robot that can interact with the world"],["software","security","data","robotics"]],
+["Which activity sounds most interesting?",["Writing instructions for a computer","Investigating how something works or fails","Understanding numbers and discovering trends","Building, connecting or testing physical components"],["software","security","data","robotics"]],
+["What kind of problem would you like to solve?",["How can I make this tool easier to use?","How can I stop someone from misusing this system?","What can this information tell us?","How can a machine sense something and respond?"],["design","security","data","robotics"]],
+["What would you like your work to include?",["Mostly working on a computer","A mixture of computer work and practical tasks","Creative work and understanding people","I am not sure yet"],["software","robotics","design","open"]],
+["How do you feel about learning maths and technical concepts?",["I enjoy them","I can work on them if I need to","I prefer to focus on design or communication","I am still finding out"],["robotics","data","design","open"]]
+],
+quizTitle:"Question",quizOf:"of",quizResult:"Your possible starting points",quizDisclaimer:"This is not a test or a final career decision. It simply reflects the answers you selected.",noResult:"Your answers are broad, so start by trying a few different areas. You may discover your preference through practical projects."
 },
-{
-name:"Cybersecurity",
-short:"Protect digital systems",
-icon:"shield",
-desc:"Protect computers, networks and information from cyberattacks and security weaknesses.",
-day:"Investigate security alerts, review logs, test security controls and recommend improvements.",
-jobs:"Security Analyst, Penetration Tester, Security Engineer, Incident Responder.",
-tools:"Linux, networking, Python, security tools and SIEM platforms.",
-project:"Learn to recognise phishing attempts and create a computer security checklist.",
-coding:"Variable", math:"Low–medium", creativity:"Medium"
+ru:{
+brand:"ИЗУЧАЕМ IT",eyebrow:"Путеводитель для любознательных",heroTitle:"В технологиях есть много разных путей.",heroText:"Узнайте, чем занимаются специалисты в IT, как связаны разные направления и какое из них соответствует вашим интересам.",start:"Исследовать возможности →",
+s1eyebrow:"Начнём с общего обзора",s1title:"Что такое IT?",s1text:"Информационные технологии — это использование компьютеров и цифровых систем для решения задач, создания сервисов и помощи людям в работе.",computerTitle:"Компьютеры",computerText:"Устройства и системы, которые помогают обрабатывать информацию.",softwareTitle:"Программное обеспечение",softwareText:"Инструкции, которые объясняют компьютерам и устройствам, что делать.",peopleTitle:"Люди",peopleText:"IT-команды понимают потребности людей и превращают идеи в полезные решения.",s1note:"Необязательно знать всё заранее. Каждый специалист начинает с основ.",
+s2eyebrow:"Посмотрим на направления",s2title:"Разные области IT",s2text:"Выберите направление, чтобы узнать, чем в нём занимаются. Многие профессии объединяют несколько областей.",chooseField:"Выберите направление выше",chooseFieldText:"Здесь появится краткое описание.",
+s3eyebrow:"Как всё связано",s3title:"Один продукт — много IT-профессий",s3text:"Представьте команду, которая создаёт интернет-магазин. Каждый специалист отвечает за свою часть.",step1:"План",step1sub:"Понять пользователя",step2:"Дизайн",step2sub:"Сделать удобным",step3:"Разработка",step3sub:"Написать программу",step4:"Защита",step4sub:"Защитить данные",shopDev:"Разработчики",shopDevText:"Создают магазин, страницы товаров, корзину и оформление заказа.",shopDesign:"UI/UX-дизайнеры",shopDesignText:"Продумывают внешний вид и делают использование понятным и удобным.",shopData:"Специалисты по данным",shopDataText:"Изучают, что ищут покупатели и какие товары популярны.",shopSecurity:"Специалисты по безопасности",shopSecurityText:"Помогают защищать аккаунты, платежи и личную информацию.",
+s4eyebrow:"Сравним повседневную работу",s4title:"Что может вам подойти?",s4text:"Это общие ориентиры, а не строгие правила. Работа зависит от должности и компании.",tableField:"Направление",tableCode:"Программирование",tableMath:"Математика",tableCreative:"Творчество",tablePeople:"Общение с людьми",s4note:"Чтобы начать знакомство с IT, не нужно отлично знать математику или программирование. Важны любознательность и готовность практиковаться.",
+s5eyebrow:"Образовательные пути в Германии",s5title:"Как начать карьеру в IT?",s5text:"Есть несколько путей. Выбор зависит от того, какой формат обучения и работы вам подходит.",routePractice:"Практический",routeAcademic:"Академический",routeMix:"Комбинированный",ausTitle:"Профессиональное обучение (Ausbildung)",ausText:"Оплачиваемое профессиональное обучение, которое сочетает работу в компании с занятиями в профессиональной школе. Примеры: разработка приложений и системная интеграция.",uniTitle:"Университет / Университет прикладных наук",uniText:"Можно изучать информатику, бизнес-информатику или медиаинформатику. Программы сочетают теорию, проекты и иногда практику.",dualTitle:"Дуальное обучение",dualText:"Учёба в вузе сочетается с регулярной практической работой в компании-партнёре. Условия зависят от программы.",s5note:"Можно также учиться самостоятельно и создавать проекты. Но для официального обучения и поступления в вуз проверяйте формальные требования.",
+s6eyebrow:"Немного самопознания",s6title:"Какое направление вам интересно?",s6text:"Выберите ответ, который ближе всего вам. Неправильных ответов нет.",
+s7eyebrow:"От интереса к действию",s7title:"Ваши первые 30 дней",s7text:"Не нужны дорогие устройства или идеальный план. Начните с малого и обратите внимание, что вам нравится.",week1:"Исследуйте",week1text:"Посмотрите вводные материалы о двух или трёх направлениях IT. Запишите, что кажется интересным и что хочется понять лучше.",week2:"Попробуйте",week2text:"Выполните небольшое задание для начинающих: простую веб-страницу, скрипт на Python, эскиз дизайна или базовое сетевое упражнение.",week3:"Создайте и оцените",week3text:"Сделайте небольшой проект, покажите его кому-нибудь и попросите отзыв. Отметьте, какая часть понравилась больше всего.",resourcesTitle:"Ресурсы для начинающих",rememberTitle:"Помните",rememberText:"Первый выбор не обязан определять всё ваше будущее. Навыки из одной области IT могут пригодиться в другой.",back:"← Назад",next:"Далее →",finish:"Завершить",restart:"Пройти тест ещё раз",
+fields:[
+["Разработка программного обеспечения","Создание сайтов, приложений и программ для решения задач.","Обычно: планировать функции, писать и тестировать код, исправлять ошибки.","Идея для начала: создать личную веб-страницу или простой тест.","Программирование"],
+["Кибербезопасность","Защита систем, сетей и информации от цифровых угроз.","Обычно: оценивать риски, следить за системами и улучшать защиту.","Идея для начала: изучить безопасность паролей и основы сетей.","Безопасность"],
+["Анализ данных","Преобразование информации в выводы, помогающие принимать решения.","Обычно: очищать данные, искать закономерности и создавать графики или отчёты.","Идея для начала: изучить небольшой открытый набор данных в таблице.","Данные"],
+["Искусственный интеллект","Создание и применение систем, которые находят закономерности и работают с текстом или изображениями.","Обычно: подготавливать данные, проверять модели и оценивать результаты.","Идея для начала: попробовать учебную демонстрацию машинного обучения.","ИИ"],
+["Сети и инфраструктура","Соединение компьютеров, серверов и устройств для обмена данными.","Обычно: настраивать сети, решать проблемы подключения и обслуживать оборудование.","Идея для начала: составить схему устройств домашней сети.","Сети"],
+["Облачные технологии и DevOps","Обеспечение надёжной работы программ в интернете и удобного выпуска обновлений.","Обычно: управлять облачными сервисами, автоматизировать задачи и следить за приложениями.","Идея для начала: узнать, что делает сервер, и разместить простую веб-страницу.","Облако"],
+["UI/UX-дизайн","Создание цифровых продуктов, которыми легко пользоваться и которые приятно выглядят.","Обычно: делать наброски экранов, прототипы и проверять их с пользователями.","Идея для начала: улучшить расположение элементов в знакомом приложении.","Дизайн"],
+["Робототехника и встроенные системы","Объединение программ, электроники и физических устройств, чтобы машины могли воспринимать мир и действовать.","Обычно: программировать микроконтроллеры, подключать датчики и проверять поведение роботов.","Идея для начала: смоделировать светофор или собрать простой проект с датчиком.","Робототехника"],
+["IT-поддержка","Помощь людям в решении технических проблем и работе устройств.","Обычно: отвечать на вопросы, находить неисправности и настраивать компьютеры.","Идея для начала: потренироваться объяснять решение распространённой проблемы.","Поддержка"],
+["Бизнес-информатика","Связь технологий с потребностями и процессами организации.","Обычно: изучать рабочие процессы, настраивать программы и помогать командам.","Идея для начала: нарисовать путь онлайн-заказа в небольшом магазине.","Бизнес"]
+],
+comparison:[["Разработка ПО","Высокая","Средняя","Высокое","Среднее"],["Кибербезопасность","Высокая","Средняя–высокая","Среднее","Среднее"],["Анализ данных","Средняя","Высокая","Среднее","Среднее"],["ИИ","Высокая","Высокая","Высокое","Среднее"],["Сети","Средняя","Средняя","Низкое–среднее","Среднее"],["Облако / DevOps","Высокая","Средняя","Среднее","Среднее"],["UI/UX-дизайн","Низкая–средняя","Низкая","Очень высокое","Высокое"],["Робототехника","Высокая","Высокая","Высокое","Высокое"],["IT-поддержка","Низкая–средняя","Низкая–средняя","Среднее","Очень высокое"],["Бизнес-информатика","Низкая–средняя","Средняя","Высокое","Высокое"]],
+questions:[
+["Что вам больше всего хотелось бы создавать или делать?",["Сайт, приложение или полезную программу","Безопасную и надёжную систему","Находить закономерности в информации","Машину или робота, взаимодействующего с миром"],["software","security","data","robotics"]],
+["Какое занятие кажется интереснее?",["Писать инструкции для компьютера","Выяснять, как что-то работает или ломается","Изучать числа и находить тенденции","Собирать, подключать или тестировать физические компоненты"],["software","security","data","robotics"]],
+["Какую проблему вы хотели бы решить?",["Как сделать инструмент удобнее?","Как не допустить неправильного использования системы?","Что можно узнать из этих данных?","Как машина может что-то почувствовать и отреагировать?"],["design","security","data","robotics"]],
+["Что вы хотели бы видеть в своей работе?",["В основном работу за компьютером","Сочетание работы за компьютером и практических задач","Творчество и понимание людей","Пока не знаю"],["software","robotics","design","open"]],
+["Как вы относитесь к математике и техническим темам?",["Мне они нравятся","Я готов(а) учиться, если это понадобится","Предпочитаю дизайн или общение","Я пока выясняю это"],["robotics","data","design","open"]]
+],
+quizTitle:"Вопрос",quizOf:"из",quizResult:"Возможные направления для начала",quizDisclaimer:"Это не экзамен и не окончательное решение о профессии. Результат лишь отражает выбранные ответы.",noResult:"Ваши ответы охватывают разные интересы. Попробуйте несколько направлений на практике."
 },
-{
-name:"Data Science & Analytics",
-short:"Understand information",
-icon:"chart",
-desc:"Turn raw information into useful insights that help people and organisations make decisions.",
-day:"Collect information, clean datasets, write queries, analyse trends and create dashboards.",
-jobs:"Data Analyst, Data Scientist, BI Analyst, Analytics Engineer.",
-tools:"Excel, SQL, Python, Power BI and statistics.",
-project:"Analyse a public dataset and create a dashboard.",
-coding:"Medium–high", math:"Medium–high", creativity:"Medium"
+pt:{
+brand:"EXPLORE TI",eyebrow:"Um guia para mentes curiosas",heroTitle:"A tecnologia oferece vários caminhos.",heroText:"Descubra o que as pessoas fazem na área de TI, como as diferentes áreas se relacionam e qual direção combina com os seus interesses.",start:"Explorar possibilidades →",
+s1eyebrow:"Comece pela visão geral",s1title:"O que é TI?",s1text:"Tecnologia da Informação é o uso de computadores e sistemas digitais para resolver problemas, criar serviços e ajudar as pessoas no trabalho.",computerTitle:"Computadores",computerText:"Os dispositivos e sistemas que usamos para processar informações.",softwareTitle:"Software",softwareText:"Instruções que dizem aos computadores e dispositivos o que fazer.",peopleTitle:"Pessoas",peopleText:"As equipas de TI entendem necessidades e transformam ideias em soluções úteis.",s1note:"Não precisa saber tudo desde o início. Todo profissional começa aprendendo o básico.",
+s2eyebrow:"Conheça as áreas",s2title:"Diferentes áreas de TI",s2text:"Selecione uma área para descobrir como é o trabalho. Muitas profissões combinam várias destas áreas.",chooseField:"Escolha uma área acima",chooseFieldText:"Uma breve apresentação aparecerá aqui.",
+s3eyebrow:"Veja como tudo se conecta",s3title:"Um produto, muitas carreiras em TI",s3text:"Imagine uma equipa a criar uma loja online. Cada profissional contribui com uma parte diferente.",step1:"Planejar",step1sub:"Entender o utilizador",step2:"Projetar",step2sub:"Facilitar o uso",step3:"Desenvolver",step3sub:"Criar o software",step4:"Proteger",step4sub:"Manter os dados seguros",shopDev:"Programadores",shopDevText:"Criam a loja, as páginas de produtos, o carrinho e o pagamento.",shopDesign:"Designers UI/UX",shopDesignText:"Planeiam o visual e tornam a experiência clara e confortável.",shopData:"Especialistas em dados",shopDataText:"Analisam o que os clientes procuram e quais produtos são populares.",shopSecurity:"Especialistas em segurança",shopSecurityText:"Ajudam a proteger contas, pagamentos e informações pessoais.",
+s4eyebrow:"Compare o trabalho do dia a dia",s4title:"O que pode combinar consigo?",s4text:"São tendências gerais, não regras fixas. Cada função e local de trabalho é diferente.",tableField:"Área",tableCode:"Programação",tableMath:"Matemática",tableCreative:"Criatividade",tablePeople:"Contacto com pessoas",s4note:"Não precisa ser excelente em matemática ou programação para começar a explorar TI. O mais importante é ter curiosidade e vontade de praticar.",
+s5eyebrow:"Caminhos na Alemanha",s5title:"Como entrar na área de TI?",s5text:"Existe mais de um caminho. A melhor escolha depende da forma de aprender e trabalhar que prefere.",routePractice:"Prático",routeAcademic:"Académico",routeMix:"Combinado",ausTitle:"Formação profissional (Ausbildung)",ausText:"Formação profissional remunerada que combina trabalho numa empresa com aulas numa escola profissional. Exemplos: desenvolvimento de aplicações e integração de sistemas.",uniTitle:"Universidade / Universidade de Ciências Aplicadas",uniText:"Estude áreas como informática, informática de gestão ou informática dos media. Os cursos combinam teoria, projetos e, por vezes, estágios.",dualTitle:"Estudo dual",dualText:"Combine os estudos universitários com trabalho prático regular numa empresa parceira. A oferta e os requisitos variam conforme o curso.",s5note:"Também pode aprender por conta própria e criar projetos. A aprendizagem autónoma é valiosa, mas confirme os requisitos formais para cursos e formação profissional.",
+s6eyebrow:"Um pouco de autoconhecimento",s6title:"Que direção desperta o seu interesse?",s6text:"Escolha a resposta que mais se aproxima de si. Não existem respostas erradas.",
+s7eyebrow:"Transforme curiosidade em ação",s7title:"Os seus primeiros 30 dias",s7text:"Não precisa de equipamento caro nem de um plano perfeito. Comece aos poucos e observe o que gosta de fazer.",week1:"Explorar",week1text:"Veja introduções para iniciantes a duas ou três áreas de TI. Anote o que parece interessante e o que gostaria de compreender melhor.",week2:"Experimentar",week2text:"Faça um pequeno exercício para iniciantes: uma página web simples, um script em Python, um esboço de design ou uma atividade básica de redes.",week3:"Criar e refletir",week3text:"Faça um pequeno projeto, mostre-o a alguém e peça uma opinião. Repare na parte de que mais gostou.",resourcesTitle:"Recursos para iniciantes",rememberTitle:"Lembre-se",rememberText:"A sua primeira escolha não precisa definir todo o seu futuro. Competências de uma área de TI podem ajudar noutra.",back:"← Voltar",next:"Continuar →",finish:"Concluir",restart:"Fazer o questionário novamente",
+fields:[
+["Desenvolvimento de software","Criar sites, aplicações e programas que resolvem problemas.","Trabalho típico: planear funcionalidades, programar, testar e corrigir erros.","Ideia inicial: criar uma página pessoal ou um pequeno questionário.","Programação"],
+["Cibersegurança","Ajudar a proteger sistemas, redes e informações contra ameaças digitais.","Trabalho típico: avaliar riscos, monitorizar sistemas e melhorar a segurança.","Ideia inicial: aprender sobre palavras-passe seguras e redes básicas.","Segurança"],
+["Análise de dados","Transformar informações em conclusões úteis para ajudar nas decisões.","Trabalho típico: limpar dados, procurar padrões e criar gráficos ou relatórios.","Ideia inicial: analisar um pequeno conjunto de dados numa folha de cálculo.","Dados"],
+["Inteligência artificial","Criar ou utilizar sistemas que encontram padrões e trabalham com linguagem e imagens.","Trabalho típico: preparar dados, testar modelos e avaliar resultados.","Ideia inicial: experimentar uma demonstração simples de aprendizagem automática.","IA"],
+["Redes e infraestrutura","Ligar computadores, servidores e dispositivos para que comuniquem.","Trabalho típico: configurar redes, resolver problemas de ligação e manter equipamentos.","Ideia inicial: desenhar um mapa dos dispositivos de uma rede doméstica.","Redes"],
+["Cloud e DevOps","Ajudar o software a funcionar de forma fiável online e facilitar atualizações.","Trabalho típico: gerir serviços na cloud, automatizar tarefas e monitorizar aplicações.","Ideia inicial: aprender o que faz um servidor e publicar uma página simples.","Cloud"],
+["Design UI/UX","Tornar produtos digitais mais fáceis de compreender, navegar e utilizar.","Trabalho típico: desenhar ecrãs, criar protótipos e testá-los com utilizadores.","Ideia inicial: melhorar o layout de uma aplicação que utiliza.","Design"],
+["Robótica e sistemas embebidos","Combinar software, eletrónica e dispositivos físicos para que máquinas percebam e atuem no mundo.","Trabalho típico: programar microcontroladores, ligar sensores e testar o comportamento de robôs.","Ideia inicial: simular um semáforo ou criar um pequeno projeto com sensores.","Robótica"],
+["Suporte de TI","Ajudar pessoas a resolver problemas técnicos e manter os dispositivos a funcionar.","Trabalho típico: responder a dúvidas, diagnosticar problemas e configurar computadores.","Ideia inicial: praticar a explicação de uma solução para um problema comum.","Suporte"],
+["Informática de gestão","Ligar a tecnologia às necessidades e aos processos de uma organização.","Trabalho típico: compreender fluxos de trabalho, configurar software e apoiar equipas.","Ideia inicial: desenhar o percurso de uma encomenda numa pequena empresa.","Gestão"]
+],
+comparison:[["Desenvolvimento de software","Alta","Média","Alta","Média"],["Cibersegurança","Alta","Média–alta","Média","Média"],["Análise de dados","Média","Alta","Média","Média"],["IA","Alta","Alta","Alta","Média"],["Redes","Média","Média","Baixa–média","Média"],["Cloud / DevOps","Alta","Média","Média","Média"],["Design UI/UX","Baixa–média","Baixa","Muito alta","Alta"],["Robótica","Alta","Alta","Alta","Alta"],["Suporte de TI","Baixa–média","Baixa–média","Média","Muito alta"],["Informática de gestão","Baixa–média","Média","Alta","Alta"]],
+questions:[
+["O que mais gostaria de criar ou fazer?",["Um site, aplicação ou programa útil","Um sistema seguro e fiável","Encontrar padrões em informações","Uma máquina ou robô que interaja com o mundo"],["software","security","data","robotics"]],
+["Que atividade parece mais interessante?",["Escrever instruções para um computador","Investigar como algo funciona ou falha","Compreender números e descobrir tendências","Construir, ligar ou testar componentes físicos"],["software","security","data","robotics"]],
+["Que problema gostaria de resolver?",["Como posso tornar esta ferramenta mais fácil de usar?","Como posso impedir o uso indevido deste sistema?","O que nos dizem estes dados?","Como pode uma máquina detetar algo e reagir?"],["design","security","data","robotics"]],
+["O que gostaria de incluir no seu trabalho?",["Principalmente trabalhar num computador","Uma mistura de trabalho no computador e tarefas práticas","Trabalho criativo e contacto com pessoas","Ainda não tenho a certeza"],["software","robotics","design","open"]],
+["Como se sente em relação à matemática e a conceitos técnicos?",["Gosto deles","Posso aprender se for necessário","Prefiro concentrar-me em design ou comunicação","Ainda estou a descobrir"],["robotics","data","design","open"]]
+],
+quizTitle:"Pergunta",quizOf:"de",quizResult:"Possíveis áreas para começar",quizDisclaimer:"Isto não é um teste nem uma decisão final de carreira. Apenas reflete as respostas que escolheu.",noResult:"As suas respostas mostram interesses variados. Experimente algumas áreas através de projetos práticos."
 },
-{
-name:"Artificial Intelligence",
-short:"Create intelligent systems",
-icon:"brain",
-desc:"Develop systems that can recognise patterns, understand language, generate content and make predictions.",
-day:"Prepare data, experiment with machine-learning models and evaluate their performance.",
-jobs:"AI Engineer, Machine Learning Engineer, AI Researcher.",
-tools:"Python, machine-learning libraries, mathematics and statistics.",
-project:"Build a simple machine-learning classifier.",
-coding:"High", math:"High in specialist roles", creativity:"High"
-},
-{
-name:"Networking & Infrastructure",
-short:"Connect computers",
-icon:"network",
-desc:"Build and maintain the systems that allow computers, servers and devices to communicate.",
-day:"Configure networks, manage servers, investigate connection problems and maintain systems.",
-jobs:"Network Administrator, Network Engineer, System Administrator.",
-tools:"Linux, Windows Server, TCP/IP, DNS, routers and switches.",
-project:"Draw a home network diagram and learn about IP addresses.",
-coding:"Low–medium", math:"Low–medium", creativity:"Medium"
-},
-{
-name:"Cloud & DevOps",
-short:"Run modern applications",
-icon:"cloud",
-desc:"Deploy and maintain applications using cloud infrastructure and automation.",
-day:"Automate deployments, monitor services and investigate application availability problems.",
-jobs:"Cloud Engineer, DevOps Engineer, Site Reliability Engineer.",
-tools:"Linux, Git, Docker, cloud platforms and scripting.",
-project:"Deploy a small website and understand how hosting works.",
-coding:"Medium–high", math:"Low–medium", creativity:"Medium"
-},
-{
-name:"UI/UX Design",
-short:"Design better experiences",
-icon:"design",
-desc:"Design applications and websites that are easy, accessible and enjoyable to use.",
-day:"Research users, sketch layouts, create prototypes and test designs.",
-jobs:"UI Designer, UX Designer, Product Designer, UX Researcher.",
-tools:"Figma, wireframing, prototyping and user research.",
-project:"Redesign a confusing website screen.",
-coding:"Low–medium", math:"Low", creativity:"Very high"
-},
-{
-name:"Robotics & Embedded Systems",
-short:"Connect software to reality",
-desc:"Combine programming and electronics to develop robots, smart devices and automated machines.",
-day:"Program microcontrollers, test sensors, troubleshoot circuits and work with engineers.",
-jobs:"Robotics Engineer, Embedded Software Developer, Automation Engineer.",
-tools:"C, C++, Python, Arduino, electronics and sensors.",
-project:"Program an Arduino to read a sensor and control an LED.",
-coding:"Medium–high", math:"Medium–high", creativity:"High"
-},
-{
-name:"IT Support & Administration",
-short:"Help technology work",
-desc:"Help people solve technical problems and ensure computers and systems work reliably.",
-day:"Diagnose computer problems, install software, manage devices and help users.",
-jobs:"IT Support Specialist, Helpdesk Technician, System Administrator.",
-tools:"Windows, Linux, computer hardware, networking and ticketing systems.",
-project:"Create a guide to solving five common computer problems.",
-coding:"Low in many roles", math:"Low", creativity:"Medium"
-},
-{
-name:"Business IT & Digitalisation",
-short:"Connect IT and business",
-desc:"Help organisations understand their business problems and improve their processes through technology.",
-day:"Talk to employees, document processes, analyse requirements and coordinate digital projects.",
-jobs:"IT Consultant, Business Analyst, IT Project Coordinator.",
-tools:"Excel, process modelling, databases and project management.",
-project:"Map how a small business handles orders and suggest digital improvements.",
-coding:"Low–medium", math:"Low–medium", creativity:"Medium–high"
+de:{
+brand:"IT ENTDECKEN",eyebrow:"Ein Wegweiser für Neugierige",heroTitle:"In der IT gibt es viele verschiedene Wege.",heroText:"Entdecke, was Menschen in der IT machen, wie die verschiedenen Bereiche zusammenhängen und welche Richtung zu deinen Interessen passen könnte.",start:"Möglichkeiten entdecken →",
+s1eyebrow:"Zuerst der Überblick",s1title:"Was ist IT?",s1text:"Informationstechnologie nutzt Computer und digitale Systeme, um Probleme zu lösen, Dienste zu entwickeln und Menschen bei ihrer Arbeit zu unterstützen.",computerTitle:"Computer",computerText:"Geräte und Systeme, mit denen Informationen verarbeitet werden.",softwareTitle:"Software",softwareText:"Anweisungen, die Computern und Geräten sagen, was sie tun sollen.",peopleTitle:"Menschen",peopleText:"IT-Teams verstehen Bedürfnisse und verwandeln Ideen in nützliche Lösungen.",s1note:"Du musst noch nicht alles können. Jede Fachkraft beginnt mit den Grundlagen.",
+s2eyebrow:"Lerne die Bereiche kennen",s2title:"Verschiedene IT-Bereiche",s2text:"Wähle einen Bereich aus und erfahre, wie die Arbeit aussehen kann. Viele Berufe verbinden mehrere dieser Bereiche.",chooseField:"Wähle oben einen Bereich",chooseFieldText:"Hier erscheint eine kurze Einführung.",
+s3eyebrow:"So hängt alles zusammen",s3title:"Ein Produkt, viele IT-Berufe",s3text:"Stell dir ein Team vor, das einen Online-Shop entwickelt. Jede Fachkraft übernimmt einen anderen Teil.",step1:"Planen",step1sub:"Nutzer verstehen",step2:"Gestalten",step2sub:"Einfach nutzbar machen",step3:"Entwickeln",step3sub:"Software schreiben",step4:"Schützen",step4sub:"Daten sicher halten",shopDev:"Softwareentwickler/innen",shopDevText:"Entwickeln den Shop, Produktseiten, Warenkorb und Bestellprozess.",shopDesign:"UI/UX-Designer/innen",shopDesignText:"Planen das Layout und sorgen für eine verständliche und angenehme Nutzung.",shopData:"Daten-Spezialist/innen",shopDataText:"Untersuchen, wonach Kunden suchen und welche Produkte beliebt sind.",shopSecurity:"IT-Sicherheitsexpert/innen",shopSecurityText:"Schützen Benutzerkonten, Zahlungen und persönliche Informationen.",
+s4eyebrow:"Vergleiche den Arbeitsalltag",s4title:"Was könnte zu dir passen?",s4text:"Das sind allgemeine Tendenzen, keine festen Regeln. Jede Stelle und jeder Arbeitsplatz ist anders.",tableField:"Bereich",tableCode:"Programmierung",tableMath:"Mathematik",tableCreative:"Kreativität",tablePeople:"Kontakt mit Menschen",s4note:"Du musst nicht besonders gut in Mathe oder Programmierung sein, um die IT kennenzulernen. Wichtig sind Neugier und die Bereitschaft zu üben.",
+s5eyebrow:"Bildungswege in Deutschland",s5title:"Wie kannst du in die IT einsteigen?",s5text:"Es gibt mehrere Wege. Was am besten passt, hängt davon ab, wie du am liebsten lernst und arbeitest.",routePractice:"Praxisorientiert",routeAcademic:"Akademisch",routeMix:"Kombiniert",ausTitle:"Ausbildung",ausText:"Eine bezahlte Berufsausbildung, die die Arbeit im Betrieb mit Unterricht in der Berufsschule verbindet. Beispiele sind Fachinformatiker/in für Anwendungsentwicklung und Systemintegration.",uniTitle:"Universität / Hochschule",uniText:"Du kannst zum Beispiel Informatik, Wirtschaftsinformatik oder Medieninformatik studieren. Die Studiengänge verbinden Theorie, Projekte und teilweise Praxisphasen.",dualTitle:"Duales Studium",dualText:"Du verbindest ein Studium mit regelmäßiger praktischer Arbeit in einem Partnerunternehmen. Angebot und Zugangsvoraussetzungen unterscheiden sich je nach Studiengang.",s5note:"Du kannst auch selbstständig lernen und eigene Projekte entwickeln. Prüfe für Ausbildung und Studium aber immer die formalen Zugangsvoraussetzungen.",
+s6eyebrow:"Ein bisschen Selbstentdeckung",s6title:"Welche Richtung interessiert dich?",s6text:"Wähle die Antwort, die am ehesten zu dir passt. Es gibt keine falschen Antworten.",
+s7eyebrow:"Aus Neugier wird Praxis",s7title:"Deine ersten 30 Tage",s7text:"Du brauchst keine teure Ausrüstung und keinen perfekten Plan. Fang klein an und achte darauf, was dir Spaß macht.",week1:"Entdecken",week1text:"Schau dir Einführungen in zwei oder drei IT-Bereiche an. Notiere, was interessant klingt und was du besser verstehen möchtest.",week2:"Ausprobieren",week2text:"Bearbeite eine kleine Anfängeraufgabe: eine einfache Webseite, ein Python-Skript, eine Designskizze oder eine grundlegende Netzwerkübung.",week3:"Entwickeln und reflektieren",week3text:"Erstelle ein kleines Projekt, zeige es jemandem und bitte um Feedback. Überlege, welcher Teil dir am meisten gefallen hat.",resourcesTitle:"Ressourcen für Anfänger/innen",rememberTitle:"Denk daran",rememberText:"Deine erste Wahl muss nicht deine ganze Zukunft bestimmen. Fähigkeiten aus einem IT-Bereich können dir auch in einem anderen helfen.",back:"← Zurück",next:"Weiter →",finish:"Abschließen",restart:"Quiz erneut starten",
+fields:[
+["Softwareentwicklung","Webseiten, Apps und Programme entwickeln, die Probleme lösen.","Typische Aufgaben: Funktionen planen, Code schreiben, testen und Fehler beheben.","Erste Idee: eine persönliche Webseite oder ein kleines Quiz erstellen.","Programmierung"],
+["Cybersecurity / IT-Sicherheit","Systeme, Netzwerke und Informationen vor digitalen Bedrohungen schützen.","Typische Aufgaben: Risiken prüfen, Systeme überwachen und Sicherheitsmaßnahmen verbessern.","Erste Idee: Passwortsicherheit und grundlegende Netzwerkkonzepte kennenlernen.","Sicherheit"],
+["Datenanalyse","Informationen in Erkenntnisse umwandeln, die bei Entscheidungen helfen.","Typische Aufgaben: Daten bereinigen, Muster erkennen und Diagramme oder Berichte erstellen.","Erste Idee: einen kleinen öffentlichen Datensatz in einer Tabellenkalkulation untersuchen.","Daten"],
+["Künstliche Intelligenz","Systeme entwickeln oder nutzen, die Muster erkennen und mit Sprache oder Bildern arbeiten.","Typische Aufgaben: Daten vorbereiten, Modelle testen und Ergebnisse bewerten.","Erste Idee: eine einfache Demonstration zum maschinellen Lernen ausprobieren.","KI"],
+["Netzwerke und Infrastruktur","Computer, Server und Geräte verbinden, damit sie miteinander kommunizieren können.","Typische Aufgaben: Netzwerke konfigurieren, Verbindungsprobleme lösen und Geräte warten.","Erste Idee: die Geräte im eigenen Heimnetzwerk skizzieren.","Netzwerke"],
+["Cloud und DevOps","Dafür sorgen, dass Software zuverlässig online läuft und Updates einfacher veröffentlicht werden können.","Typische Aufgaben: Cloud-Dienste verwalten, Abläufe automatisieren und Anwendungen überwachen.","Erste Idee: verstehen, was ein Server macht, und eine einfache Webseite veröffentlichen.","Cloud"],
+["UI/UX-Design","Digitale Produkte verständlich, übersichtlich und angenehm nutzbar machen.","Typische Aufgaben: Bildschirme skizzieren, Prototypen erstellen und mit Nutzern testen.","Erste Idee: das Layout einer App verbessern, die du kennst.","Design"],
+["Robotik und Embedded Systems","Software, Elektronik und physische Geräte verbinden, damit Maschinen ihre Umgebung wahrnehmen und handeln können.","Typische Aufgaben: Mikrocontroller programmieren, Sensoren anschließen und das Verhalten von Robotern testen.","Erste Idee: eine Ampel simulieren oder ein einfaches Sensorprojekt bauen.","Robotik"],
+["IT-Support","Menschen bei technischen Problemen helfen und dafür sorgen, dass ihre Geräte funktionieren.","Typische Aufgaben: Fragen beantworten, Fehler finden und Computer einrichten.","Erste Idee: üben, eine Lösung für ein häufiges Computerproblem verständlich zu erklären.","Support"],
+["Wirtschaftsinformatik","Technologie mit den Bedürfnissen und Abläufen eines Unternehmens verbinden.","Typische Aufgaben: Arbeitsabläufe verstehen, Software konfigurieren und Teams unterstützen.","Erste Idee: den Weg einer Online-Bestellung in einem kleinen Unternehmen skizzieren.","Business IT"]
+],
+comparison:[["Softwareentwicklung","Hoch","Mittel","Hoch","Mittel"],["IT-Sicherheit","Hoch","Mittel–hoch","Mittel","Mittel"],["Datenanalyse","Mittel","Hoch","Mittel","Mittel"],["KI","Hoch","Hoch","Hoch","Mittel"],["Netzwerke","Mittel","Mittel","Niedrig–mittel","Mittel"],["Cloud / DevOps","Hoch","Mittel","Mittel","Mittel"],["UI/UX-Design","Niedrig–mittel","Niedrig","Sehr hoch","Hoch"],["Robotik","Hoch","Hoch","Hoch","Hoch"],["IT-Support","Niedrig–mittel","Niedrig–mittel","Mittel","Sehr hoch"],["Wirtschaftsinformatik","Niedrig–mittel","Mittel","Hoch","Hoch"]],
+questions:[
+["Was würdest du am liebsten entwickeln oder tun?",["Eine Webseite, App oder ein nützliches Programm","Ein sicheres und zuverlässiges System","Muster in Informationen entdecken","Eine Maschine oder einen Roboter, der mit der Welt interagiert"],["software","security","data","robotics"]],
+["Welche Tätigkeit klingt am interessantesten?",["Anweisungen für einen Computer schreiben","Untersuchen, wie etwas funktioniert oder warum es ausfällt","Zahlen verstehen und Trends entdecken","Physische Bauteile bauen, verbinden oder testen"],["software","security","data","robotics"]],
+["Welches Problem würdest du gerne lösen?",["Wie kann ich dieses Werkzeug einfacher bedienbar machen?","Wie kann ich verhindern, dass ein System missbraucht wird?","Was können uns diese Daten sagen?","Wie kann eine Maschine etwas wahrnehmen und darauf reagieren?"],["design","security","data","robotics"]],
+["Was sollte deine Arbeit enthalten?",["Vor allem Arbeit am Computer","Eine Mischung aus Computerarbeit und praktischen Aufgaben","Kreative Arbeit und Verständnis für Menschen","Das weiß ich noch nicht"],["software","robotics","design","open"]],
+["Wie stehst du zu Mathematik und technischen Themen?",["Ich mag sie","Ich kann daran arbeiten, wenn es nötig ist","Ich beschäftige mich lieber mit Design oder Kommunikation","Das finde ich gerade erst heraus"],["robotics","data","design","open"]]
+],
+quizTitle:"Frage",quizOf:"von",quizResult:"Mögliche Richtungen zum Einstieg",quizDisclaimer:"Das ist kein Test und keine endgültige Berufsentscheidung. Das Ergebnis spiegelt nur deine ausgewählten Antworten wider.",noResult:"Deine Antworten zeigen verschiedene Interessen. Probiere mehrere Bereiche mit kleinen Projekten aus."
 }
-];
-
-// SVG illustrations drawn directly in code
-function illustration(type) {
- const shapes = {
- code:`<rect x="13" y="20" width="94" height="65" rx="8"/><path d="M29 40l12 10-12 10m24 0h20M48 85v10m-15 0h48"/>`,
- shield:`<path d="M60 12l38 14v28c0 25-18 41-38 49-20-8-38-24-38-49V26z"/><path d="M42 57l12 12 25-27"/>`,
- chart:`<path d="M20 95V20m0 75h85M32 79l20-23 18 12 29-43"/><circle cx="99" cy="25" r="5"/>`,
- brain:`<path d="M60 20c-20-18-39 4-28 20-20 12-10 34 3 35-6 22 17 31 25 17 8 14 31 5 25-17 13-1 23-23 3-35 11-16-8-38-28-20zM60 20v72M35 42h16m25 0h12M35 72h16m25 0h12"/>`,
- network:`<rect x="42" y="10" width="36" height="26" rx="5"/><rect x="10" y="76" width="36" height="26" rx="5"/><rect x="74" y="76" width="36" height="26" rx="5"/><path d="M60 36v20H28v20m32-20h32v20"/>`,
- cloud:`<path d="M31 80h61c20 0 23-27 4-34-4-26-41-34-54-12-28-2-36 37-11 46zM60 53v39m-15-15l15 15 15-15"/>`,
- design:`<rect x="12" y="15" width="96" height="75" rx="7"/><path d="M12 32h96M28 48h30m-30 12h48"/><circle cx="85" cy="66" r="12"/>`,
 };
- return `<svg viewBox="0 0 120 115" fill="none" stroke="#65c7fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${shapes[type]||shapes.code}</svg>`;
-}
 
-function go(n) {
- if(n<0 || n>7) return;
- document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
- document.getElementById("slide-"+n).classList.add("active");
- current=n;
- document.getElementById("progress").style.width=((n+1)/8*100)+"%";
- document.getElementById("counter").textContent=String(n+1).padStart(2,"0")+" / 08";
- document.getElementById("prev").disabled=n===0;
- document.getElementById("next").textContent=n===7?"Finished":"Continue →";
- window.scrollTo({top:0,behavior:"smooth"});
+const keys = ["software","security","data","ai","networks","cloud","design","robotics","support","business"];
+const icons = ["</>","◈","▥","✳","⌘","☁","✎","⚙","?","↗"];
+let current=0, lang="en", selectedField=0;
+function t(k){return translations[lang][k] || translations.en[k] || k}
+function applyLanguage(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(t(k))el.textContent=t(k)});
+  renderFields();renderComparison();renderQuiz();updateNav();
 }
-let current=0;
-
-function renderOverview() {
- document.getElementById("overview").innerHTML=fields.map((f,i)=>`
- <div class="card">
-   ${illustration(f.icon)}
-   <span class="tag">${String(i+1).padStart(2,"0")}</span>
-   <h3>${f.name}</h3>
-   <p>${f.short}</p>
- </div>`).join("");
+function renderFields(){
+  const data=t("fields");
+  document.getElementById("fieldList").innerHTML=data.map((f,i)=>`<button class="field-btn ${i===selectedField?'selected':''}" onclick="selectField(${i})"><span class="symbol">${icons[i]}</span><span><strong>${f[0]}</strong><small>${f[4]}</small></span></button>`).join("");
+  showField(selectedField);
 }
-
-let selectedField=0;
-function renderFields() {
- document.getElementById("field-list").innerHTML=fields.map((f,i)=>`
- <button class="field-choice ${i===selectedField?"active":""}" onclick="selectField(${i})">${String(i+1).padStart(2,"0")} · ${f.name}</button>
- `).join("");
-
- const f=fields[selectedField];
- document.getElementById("field-detail").innerHTML=`
- ${illustration(f.icon)}
- <div class="eyebrow">Career field ${selectedField+1}</div>
- <h2 style="font-size:25px">${f.name}</h2>
- <p>${f.desc}</p>
- <div class="detail-label">A typical working day</div>
- <div class="detail-text">${f.day}</div>
- <div class="detail-label">Possible careers</div>
- <div class="detail-text">${f.jobs}</div>
- <div class="detail-label">Tools and technologies</div>
- <div class="detail-text">${f.tools}</div>
- <div class="info-box"><strong>Try it yourself</strong><br>${f.project}</div>
- `;
+function selectField(i){selectedField=i;renderFields()}
+function showField(i){
+  const f=t("fields")[i];
+  document.getElementById("fieldDetail").innerHTML=`<span class="tag">${f[4]}</span><h3>${f[0]}</h3><p>${f[1]}</p><ul><li>${f[2]}</li><li>${f[3]}</li></ul>`;
 }
-function selectField(i) {
- selectedField=i;
- renderFields();
+function renderComparison(){
+ const rows=t("comparison");
+ document.getElementById("comparison").innerHTML=rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
 }
-
-function renderComparison() {
- document.getElementById("comparison").innerHTML=fields.map(f=>`
- <tr><td>${f.name}</td><td>${f.coding}</td><td>${f.math}</td><td>${f.creativity}</td></tr>
- `).join("");
+function renderQuiz(){
+ const qs=t("questions");
+ document.getElementById("quiz").innerHTML=qs.map((q,i)=>`<div class="question"><strong>${t("quizTitle")} ${i+1} ${t("quizOf")} ${qs.length}: ${q[0]}</strong><div class="answers">${q[1].map((a,j)=>`<button class="answer" data-q="${i}" data-a="${j}" onclick="chooseAnswer(${i},${j})">${a}</button>`).join("")}</div></div>`).join("");
+ document.getElementById("result").className="result";document.getElementById("result").innerHTML="";
 }
-
-const questions=[
- {
- q:"What would you most enjoy doing?",
- a:[
- ["Creating applications, websites or digital products.","building"],
- ["Investigating information and solving difficult problems.","analysing"],
- ["Protecting computers and information.","protecting"],
- ["Building machines and physical technology.","physical"],
- ["Helping people solve technical problems.","helping"]
- ]
- },
- {
- q:"Which working style appeals to you?",
- a:[
- ["Creative work and designing new things.","creative"],
- ["Logical thinking and structured problem-solving.","logical"],
- ["Practical work with devices and equipment.","practical"],
- ["Communication and working with people.","social"]
- ]
- },
- {
- q:"How do you feel about programming?",
- a:[
- ["I would love to learn how to code.","love"],
- ["I'm open to it, but I want other activities too.","open"],
- ["I would prefer little programming.","little"],
- ["I'm not sure yet.","unsure"]
- ]
- },
- {
- q:"How do you feel about mathematics?",
- a:[
- ["I enjoy mathematics.","math-high"],
- ["I can manage some mathematics.","math-medium"],
- ["I prefer less mathematics.","math-low"]
- ]
- },
- {
- q:"How much would you like to work with people?",
- a:[
- ["A lot. I enjoy teamwork and communication.","people-high"],
- ["A mixture of teamwork and independent work.","people-medium"],
- ["Mostly independent work.","people-low"]
- ]
- }
-];
-
-let question=0;
-let responses=[];
-
-function renderQuiz() {
- const q=questions[question];
- document.getElementById("quiz-count").textContent=`QUESTION ${question+1} OF ${questions.length}`;
- document.getElementById("quiz-fill").style.width=((question+1)/questions.length*100)+"%";
- document.getElementById("question").textContent=q.q;
- document.getElementById("answers").innerHTML=q.a.map(([label,value])=>`
- <button class="answer ${responses[question]===value?"selected":""}" onclick="choose('${value}')">${label}</button>
- `).join("");
- document.getElementById("quiz-back").style.visibility=question===0?"hidden":"visible";
- document.getElementById("result").classList.remove("show");
+const quizAnswers={};
+function chooseAnswer(q,a){
+ quizAnswers[q]=a;
+ document.querySelectorAll(`.answer[data-q="${q}"]`).forEach((b,i)=>b.classList.toggle("chosen",i===a));
+ if(Object.keys(quizAnswers).length===t("questions").length)showResult();
 }
-function choose(value) {
- responses[question]=value;
- if(question<questions.length-1) {
-   question++;
-   renderQuiz();
- } else {
-   showResults();
- }
+function showResult(){
+ const scores={software:0,security:0,data:0,robotics:0,design:0};
+ t("questions").forEach((q,i)=>{const a=quizAnswers[i];if(a===undefined)return;const key=q[2][a];if(scores[key]!==undefined)scores[key]++});
+ const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+ const max=ranked[0][1];
+ const winners=max===0?[]:ranked.filter(x=>x[1]===max).map(x=>x[0]);
+ const labels={software:t("fields")[0][0],security:t("fields")[1][0],data:t("fields")[2][0],design:t("fields")[6][0],robotics:t("fields")[7][0]};
+ const result=document.getElementById("result");result.className="result show";
+ result.innerHTML=`<h3>${t("quizResult")}</h3>${winners.length?`<p><strong>${winners.map(x=>labels[x]).join(" · ")}</strong></p>`:`<p>${t("noResult")}</p>`}<p>${t("quizDisclaimer")}</p><button class="navbtn" onclick="resetQuiz()">${t("restart")}</button>`;
 }
-function previousQuestion() {
- if(question>0) question--;
- renderQuiz();
+function resetQuiz(){Object.keys(quizAnswers).forEach(k=>delete quizAnswers[k]);renderQuiz()}
+function go(n){if(n<0||n>7)return;current=n;document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active",i===n));updateNav();window.scrollTo({top:0,behavior:"smooth"})}
+function updateNav(){
+ document.getElementById("progress").style.width=((current+1)/8*100)+"%";
+ document.getElementById("counter").textContent=(current+1)+" / 8";
+ document.getElementById("back").disabled=current===0;
+ document.getElementById("next").textContent=current===7?t("finish"):t("next");
+ document.getElementById("next").disabled=current===7;
+ document.getElementById("dots").innerHTML=Array.from({length:8},(_,i)=>`<span class="dot ${i===current?'on':''}"></span>`).join("");
 }
-function showResults() {
- const r=responses;
- let scores={};
- const add=(...names)=>names.forEach(n=>scores[n]=(scores[n]||0)+1);
- if(r[0]==="building") add("Software Development","UI/UX Design","Robotics & Embedded Systems");
- if(r[0]==="analysing") add("Data Science & Analytics","Cybersecurity","Artificial Intelligence");
- if(r[0]==="protecting") add("Cybersecurity","Networking & Infrastructure","IT Support & Administration");
- if(r[0]==="physical") add("Robotics & Embedded Systems","Networking & Infrastructure");
- if(r[0]==="helping") add("IT Support & Administration","Business IT & Digitalisation","UI/UX Design");
- if(r[1]==="creative") add("UI/UX Design","Software Development");
- if(r[1]==="logical") add("Data Science & Analytics","Cybersecurity","Artificial Intelligence");
- if(r[1]==="practical") add("Robotics & Embedded Systems","Networking & Infrastructure","IT Support & Administration");
- if(r[1]==="social") add("Business IT & Digitalisation","IT Support & Administration","UI/UX Design");
- if(r[2]==="love") add("Software Development","Artificial Intelligence","Robotics & Embedded Systems");
- if(r[2]==="little") add("UI/UX Design","IT Support & Administration","Business IT & Digitalisation");
- if(r[3]==="math-high") add("Data Science & Analytics","Artificial Intelligence","Robotics & Embedded Systems");
- if(r[3]==="math-low") add("UI/UX Design","IT Support & Administration");
- if(r[4]==="people-high") add("Business IT & Digitalisation","IT Support & Administration","UI/UX Design");
-
- const result=Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,3);
- document.getElementById("question").textContent="Your exploration results";
- document.getElementById("answers").innerHTML="";
- document.getElementById("quiz-count").textContent="YOUR SUGGESTED CAREER FIELDS";
- document.getElementById("quiz-fill").style.width="100%";
- document.getElementById("quiz-back").style.visibility="hidden";
- const box=document.getElementById("result");
- box.classList.add("show");
- box.innerHTML=`
- <h3>Fields worth exploring first</h3>
- ${result.map(([name,score],i)=>`<p><strong style="color:var(--cyan)">${i+1}. ${name}</strong></p>`).join("")}
- <p>These are starting suggestions, not a scientific assessment. Explore the fields through practical projects before deciding.</p>
- <button class="btn secondary" onclick="restartQuiz()">Try again</button>
- `;
-}
-function restartQuiz() {
- question=0;
- responses=[];
- renderQuiz();
-}
-
-renderOverview();
-renderFields();
-renderComparison();
-renderQuiz();
-go(0);
+document.getElementById("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
+applyLanguage();
 </script>
 </body>
 </html>
